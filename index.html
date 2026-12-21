@@ -4,246 +4,288 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muhammed Enes Şahin</title>
-<meta name="claude:search" content="Personal portfolio website of software engineer Muhammed Enes Şahin, in Turkish and English. Opens on a 3D landscape of farmland and hot-air balloons; scrolling flies a drone past a landmark for each career stop, balloons can be dragged to replan its route, and visitors can pilot the drone. Covers projects, work experience, skills, writing and contact. Also: personal site, online CV, resume page.">
 <meta name="description" content="Muhammed Enes Şahin, yazılım mühendisi. Java ve Spring Boot ile kurumsal web uygulamaları geliştiriyor, yapay zekâyla ilgileniyor.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#10302f">
+<meta name="theme-color" content="#0b0f11">
 <!-- Paylaşım önizlemesi -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Muhammed Enes Şahin, yazılım mühendisi">
-<meta property="og:description" content="Java ve Spring Boot ile kurumsal web uygulamaları geliştiriyorum, yapay zekâyla ilgileniyorum. Projelerim, deneyimim ve yazılarım.">
 <meta property="og:url" content="https://menesahin7.github.io/">
 <meta property="og:image" content="https://menesahin7.github.io/og.png">
+<meta property="og:title" content="Muhammed Enes Şahin, yazılım mühendisi">
+<meta property="og:description" content="Java ve Spring Boot ile kurumsal web uygulamaları geliştiriyorum, yapay zekâyla ilgileniyorum. Projelerim, deneyimim ve yazılarım.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fffdf6,#0b1f20);--ink:light-dark(#10302f,#f3ecd6);--soft:light-dark(#47605c,#a9bdb6);--line:light-dark(#d9d2b8,#2a4645);
---field:light-dark(#f4c430,#123d3e);--fieldink:light-dark(#10302f,#f9edc4);
---deep:light-dark(#10302f,#071617);--red:light-dark(#c8401a,#ff8a5f);--track:light-dark(#fffdf6,#0b1f20)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
-h1,h2,h3{font-weight:800;font-stretch:118%;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
-h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:clamp(24px,3.5vw,48px)}
+:root{--bg:#0b0f11;--panel:#10161a;--line:#1e292e;--line2:#2b393f;--ink:#e4ebe9;--soft:#8c9c99;--dim:#5d6d6a;--acc:#5fd4a8;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;mask-image:radial-gradient(ellipse 80% 60% at 70% 0%,#000 10%,transparent 75%)}
 a{color:inherit}
+::selection{background:var(--acc);color:var(--bg)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.w{max-width:1120px;margin:auto;padding:0 max(5vw,20px)}
+.mono{font-family:var(--mono)}
+
+/* üst çubuk */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:28px;height:60px}
+.brand{font:500 15px var(--mono);text-decoration:none;letter-spacing:.01em}.brand b{color:var(--acc);font-weight:500}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{font:400 14px var(--mono);color:var(--soft);text-decoration:none}.links a span{color:var(--dim);margin-right:6px}.links i{font-style:normal}.links a:hover{color:var(--ink)}
+#lang{font:500 13px var(--mono);color:var(--ink);background:none;border:1px solid var(--line2);border-radius:4px;padding:5px 9px;cursor:pointer}#lang:hover{border-color:var(--acc);color:var(--acc)}
+
+/* açılış */
+.hero{position:relative;min-height:calc(100svh - 60px);display:flex;align-items:center;padding:72px 0 56px;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero .w{width:100%}
+.kicker{font:400 14px var(--mono);color:var(--acc)}
+h1{font-weight:600;font-size:clamp(44px,7.2vw,92px);line-height:1.02;letter-spacing:-.035em;margin:18px 0 26px}
+.lead{max-width:34ch;font-size:clamp(19px,2vw,23px);line-height:1.5;color:var(--soft)}.lead b{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 14px var(--mono);text-decoration:none;padding:12px 18px;border-radius:5px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;color:var(--ink);transition:border-color .2s,color .2s}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#06120d}.btn.pri:hover{background:#7fe3bd;color:#06120d}
+.spec{margin-top:64px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.spec div{padding:18px 20px 20px 0}.spec div+div{padding-left:20px;border-left:1px solid var(--line)}
+.spec dt{font:400 12px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.spec dd{margin-top:6px;font-size:15px;line-height:1.45}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 0 #5fd4a880;animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px #5fd4a800}100%{box-shadow:0 0 0 0 #5fd4a800}}
+
+/* bölümler */
+section.s{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-bottom:48px;align-items:baseline}
+.sh .n{font:400 13px var(--mono);color:var(--dim)}.sh .n b{color:var(--acc);font-weight:400}
+h2{font-weight:600;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.025em;line-height:1.1}
+.sub{grid-column:2;color:var(--soft);max-width:60ch;margin-top:-10px}
+.body{margin-left:224px}
+
+/* hakkımda */
+.about{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px}
+.about figure{position:relative;align-self:start}
+.about img{display:block;width:100%;height:auto;border-radius:4px;filter:grayscale(1) contrast(1.05);opacity:.9;transition:filter .5s,opacity .5s}
+.about figure:hover img{filter:none;opacity:1}
+.about figcaption{font:400 12px var(--mono);color:var(--dim);margin-top:10px}
+.about .txt{max-width:64ch}.about p+p{margin-top:18px}.about p{color:#c9d3d1}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px;border-radius:4px;overflow:hidden}
+.facts div{background:var(--bg);padding:18px 20px}.facts b{display:block;font-weight:600;font-size:20px}.facts span{font:400 13px var(--mono);color:var(--soft)}
+
+/* deneyim */
+.jobs{list-style:none;border-top:1px solid var(--line)}
+.jobs>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 24px;padding:28px 0;border-bottom:1px solid var(--line)}
+.jobs .d{font:400 14px var(--mono);color:var(--soft);padding-top:3px}
+.jobs .d .now{color:var(--acc)}
+.jobs h3{font-weight:600;font-size:21px;letter-spacing:-.01em}.jobs .r{color:var(--soft);font-size:15px;margin-top:2px}
+.jobs ul{list-style:none;margin-top:12px;max-width:68ch}
+.jobs ul li{position:relative;padding-left:20px;color:#c9d3d1}.jobs ul li+li{margin-top:6px}
+.jobs ul li::before{content:"›";position:absolute;left:2px;color:var(--dim);font-family:var(--mono)}
+
+/* projeler */
+.feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;border:1px solid var(--line2);border-radius:6px;background:var(--panel);overflow:hidden;margin-bottom:24px}
+.feat .t{padding:clamp(24px,3.4vw,44px)}
+.feat .viz{position:relative;border-left:1px solid var(--line);min-height:320px;background:radial-gradient(circle at 50% 50%,#5fd4a812,transparent 70%)}
+.feat .viz .cap{position:absolute;left:18px;bottom:14px;font:400 12px var(--mono);color:var(--dim)}
+.feat .viz canvas{position:absolute;inset:0;width:100%;height:100%}
+.badge{display:inline-flex;gap:8px;align-items:center;font:500 12px var(--mono);color:var(--acc);border:1px solid #5fd4a855;border-radius:999px;padding:4px 11px;letter-spacing:.02em}
+.proj h3{font-weight:600;font-size:clamp(22px,2.3vw,28px);letter-spacing:-.015em;margin-top:16px}
+.proj .when{font:400 13px var(--mono);color:var(--soft);margin-top:4px}
+.proj p{margin-top:14px;color:#c9d3d1}
+.more{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin-top:20px;font-size:15px}
+.more li{position:relative;padding-left:20px;color:var(--soft)}.more li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.tags span{font:400 12.5px var(--mono);color:var(--soft);background:#ffffff06;border:1px solid var(--line2);border-radius:3px;padding:3px 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.grid .proj{background:var(--bg);padding:clamp(22px,2.8vw,34px);position:relative;transition:background .25s}
+.grid .proj:hover{background:var(--panel)}
+.grid .proj .i{font:400 12px var(--mono);color:var(--dim)}
+.grid .proj h3{margin-top:10px}
+.grid .proj.wide{grid-column:span 2}
+
+/* beceriler */
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 48px}
+.sk h3{font:500 13px var(--mono);color:var(--acc);text-transform:uppercase;letter-spacing:.08em;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.sk ul{list-style:none}
+.sk li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.sk li b{font-weight:500}.sk li span{font:400 12.5px var(--mono);color:var(--dim);text-align:right}
+
+/* yazılar */
+.posts{border-top:1px solid var(--line)}
+.posts article{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 24px;padding:32px 0;border-bottom:1px solid var(--line)}
+.posts .meta{font:400 13px var(--mono);color:var(--soft);padding-top:5px}
+.posts h3{font-weight:600;font-size:23px;letter-spacing:-.01em}
+.posts .txt{max-width:66ch}.posts .txt p{margin-top:12px;color:#c9d3d1}
+.posts blockquote{margin-top:14px;padding-left:18px;border-left:2px solid var(--acc);color:var(--soft);font-style:italic}
+.posts .ref{font:400 13px var(--mono);color:var(--dim)}
+.posts summary{margin-top:14px;cursor:pointer;list-style:none;display:inline-block;font:500 13px var(--mono);color:var(--acc)}
+.posts summary::-webkit-details-marker{display:none}
+.posts details[open] .o,.posts details:not([open]) .c{display:none}
+.posts .txt:has(details:not([open]))>p:first-of-type{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+
+/* iletişim */
+.contact .mail{display:inline-block;font-weight:600;font-size:clamp(28px,5.4vw,64px);letter-spacing:-.03em;text-decoration:none;line-height:1.1;background:linear-gradient(var(--acc),var(--acc)) 0 100%/0 2px no-repeat;transition:background-size .4s;padding-bottom:6px;word-break:break-word}
+.contact .mail:hover{background-size:100% 2px}
+.contact .cta{margin-top:32px}
+.contact .loc{font:400 13px var(--mono);color:var(--dim);align-self:center;margin-left:6px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font:400 13px var(--mono);color:var(--dim)}
+footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--acc)}
+
+/* görünür olunca hafifçe belir */
+@media(prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.live{animation:none}}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid #e8511f;outline-offset:3px}
-.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
-.in{max-width:1240px;margin:auto}
 
-nav{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;align-items:center;gap:20px;padding:6px max(5vw,16px);border-bottom:1px solid var(--line)}
-nav .brand{font-weight:800;font-stretch:118%;text-decoration:none;white-space:nowrap}
-nav .links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
-nav .links a{flex:none;padding:10px;text-decoration:none;font-weight:500;font-size:16px}
-nav .links a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-button,.btn{font:600 16px/1 Archivo,sans-serif;min-height:46px;padding:0 20px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
-nav button{min-height:44px;padding:0 12px;flex:none}
-.btn.full{background:var(--fieldink);border-color:var(--fieldink);color:var(--field)}
-button:hover,.btn:hover{filter:brightness(1.15)}
-
-.flight{position:relative;overflow:clip;background:linear-gradient(light-dark(#f4c430,#0b2433),light-dark(#ffeebb,#2f6f78) 60vh)}
-.sky{position:sticky;top:0;height:100svh;margin-bottom:-100svh;overflow:hidden}
-main{position:relative;z-index:1;background:var(--bg)}
-.sky canvas{width:100%;height:100%;display:block}.sky canvas.flat{object-fit:cover;filter:saturate(.8)}
-.hero{position:relative;height:calc(100svh - 58px);min-height:560px;padding:clamp(28px,7vh,84px) max(5vw,16px,calc(50vw - 620px)) 24px;display:flex;flex-direction:column;color:var(--fieldink)}
-.hero h1{font-size:clamp(42px,7.4vw,108px);line-height:.95}
-.hero p{font-size:clamp(17px,1.45vw,21px);line-height:1.5;max-width:29em;margin:22px 0 24px;font-weight:500}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-.glance{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:22px 0 0;max-width:34em;font-size:16px;line-height:1.4;background:color-mix(in srgb,var(--bg) 86%,transparent);color:var(--ink);padding:14px 18px;border-radius:8px;backdrop-filter:blur(6px)}
-.glance dt{color:var(--soft);font-weight:500}.glance dd{margin:0;font-weight:700}
-.glance .ln{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
-.glance .ln a{font-weight:700;text-underline-offset:4px}
-.skip{position:fixed;display:none;z-index:15;right:max(5vw,16px);bottom:22px;background:#10302f;color:#fffdf6;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px #0004}.skip:hover{background:#c8401a}.mid .skip{display:block}.flying .skip{display:none!important}
-.hint{margin:auto auto 0 0;background:#fffdf6;color:#10302f;font-size:15px;line-height:1.35;padding:9px 13px;border-radius:5px}
-.wp{position:absolute;left:0;top:0;background:#10302f;color:#fff;padding:5px 10px 6px;border-radius:5px;font-size:14px;line-height:1.2;font-weight:700;text-decoration:none;text-align:center;white-space:nowrap;visibility:hidden}
-.wp small{display:block;font-size:13px;font-weight:400}.wp:hover{background:#c8401a}
-.stop{position:relative;min-height:165svh;display:flex;align-items:center;padding:0 max(5vw,16px,calc(50vw - 620px));pointer-events:none}
-.card{pointer-events:auto;width:min(460px,100%);background:var(--bg);color:var(--ink);border-radius:8px;padding:clamp(22px,2.4vw,34px);font-size:16px;line-height:1.5}
-.card h3{font-size:clamp(26px,2.7vw,38px)}.card .role{margin:8px 0 0;color:var(--soft)}.card .span{margin:18px 0 20px}
-.card li{padding-left:20px;position:relative;margin-top:8px}.card li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;background:var(--red)}
-.hud{display:none;position:fixed;z-index:30;left:0;right:0;bottom:22px;justify-content:center;align-items:center;gap:8px 18px;flex-wrap:wrap;width:max-content;max-width:calc(100% - 32px);margin:auto;background:#10302f;color:#fffdf6;padding:10px 10px 10px 20px;border-radius:8px;font-size:15px;line-height:1.35}
-.hud b{font-size:26px;font-weight:800;font-stretch:118%;color:#f4c430;font-variant-numeric:tabular-nums}
-.flying{overflow:hidden;touch-action:none}.flying .hud{display:flex}.flying .hero>*{visibility:hidden}.flying .flight{user-select:none}
-.no3d #pilot,.no3d .hint{display:none}.no3d .hero h1,.no3d .hero p{background:var(--field);padding:6px 14px;width:fit-content}
-.about{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
-.about img{width:100%;display:block;aspect-ratio:316/400;object-fit:cover;object-position:top;border-radius:6px;background:#fff}
-.about h2{margin-bottom:22px}
-.about p{max-width:62ch;margin-bottom:14px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px;padding-top:24px;border-top:2px solid var(--ink)}
-.facts b{display:block;font-size:clamp(24px,2.8vw,36px);font-weight:800;font-stretch:118%;line-height:1.1}
-.facts span{color:var(--soft);font-size:15px;line-height:1.4;display:block;margin-top:6px}
-
-.work{padding-bottom:0}
-.plots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;background:var(--track)}
-.plot{overflow:hidden;display:flex;flex-direction:column;padding:clamp(22px,2.6vw,40px)}
-.plot>svg{width:100%;height:clamp(190px,19vw,270px);margin-bottom:26px;overflow:visible}
-.plot h3{font-size:clamp(23px,2.2vw,32px)}
-.plot .when{font-size:15px;margin:8px 0 14px}
-.plot p{max-width:60ch}
-.more{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;font-size:15px;line-height:1.4}.more li{padding-left:18px;position:relative}.more li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:2px;background:#f4c430}
-@media(max-width:620px){.more{grid-template-columns:minmax(0,1fr)}}
-.tags{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:auto;padding-top:20px;font-weight:700;font-size:15px}
-.wave{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin:14px 0 10px;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
-.wave i{height:72px;border:0 solid #f4c430;font-style:normal}
-.wave .h{border-top-width:4px}.wave .l{border-bottom-width:4px}.wave .e{border-left-width:4px}
-.uart{margin-bottom:26px}
-.uart label{display:flex;align-items:center;gap:12px;font-weight:600}
-.uart input{width:56px;height:52px;text-align:center;font:800 26px Archivo,sans-serif;border:0;border-radius:6px;background:#fffdf6;color:#10302f}
-.uart output{font-size:15px;line-height:1.45;display:block}
-.wave{position:relative}
-@media(prefers-reduced-motion:no-preference){
- .plot{opacity:0;transform:translateY(48px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--dl,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--dl,0s)}
- .plot.in{opacity:1;transform:none}
- .plot>svg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
- .plot:hover>svg{transform:translate(var(--mx,0),var(--my,0)) scale(1.04)}
- .plot h3{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.plot:hover h3{transform:translateX(6px)}
- .a-spin{animation:spin 5s linear infinite}
- .a-dash{animation:dash 1.4s linear infinite}
- .a-turn{animation:turn 1.2s linear infinite}
- .a-pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
- .a-bob{animation:bob 1.8s ease-in-out infinite}
- .a-blink{animation:blink 1.3s steps(1) infinite}
- .a-drive{animation:drive 5.5s linear infinite}
- .a-scan{animation:scan 3.4s linear infinite}
- .a-fog{animation:fog 5s ease-in-out infinite alternate}
- .a-pop{animation:pop 6s ease-out infinite both}
- .wave i,.wave span{animation:bit .4s both;animation-delay:calc(var(--d,0)*45ms)}
- .wave::after{content:"";position:absolute;top:0;left:0;width:3px;height:72px;background:#fffdf6;box-shadow:0 0 14px 2px #f4c430;opacity:.75;animation:sweep 2.6s linear infinite}
- .plot:not(.in) *,.plot:not(.in) .wave::after{animation-play-state:paused}
+@media(max-width:900px){
+ .spec{grid-template-columns:repeat(2,minmax(0,1fr))}.spec div:nth-child(3){border-left:0;padding-left:0}.spec div:nth-child(n+3){border-top:1px solid var(--line)}
+ .sh,.about,.jobs>li,.posts article{grid-template-columns:minmax(0,1fr)}.sub{grid-column:1}.body{margin-left:0}
+ .about figure{width:180px}.feat{grid-template-columns:minmax(0,1fr)}.feat .viz{border-left:0;border-top:1px solid var(--line);min-height:240px}
+ .sk{grid-template-columns:minmax(0,1fr)}
 }
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes dash{to{stroke-dashoffset:-50}}
-@keyframes turn{to{stroke-dashoffset:-34}}
-@keyframes pulse{50%{transform:scale(1.13)}}
-@keyframes bob{50%{transform:translateY(-12px)}}
-@keyframes blink{50%{opacity:.12}}
-@keyframes drive{from{transform:translateX(-175px)}to{transform:translateX(200px)}}
-@keyframes scan{from{transform:translateY(-30px)}to{transform:translateY(256px)}}
-@keyframes fog{0%,15%{transform:none}100%{transform:translateX(-150px)}}
-@keyframes pop{0%,6%{opacity:0;transform:translateY(12px)}13%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
-@keyframes bit{from{opacity:0;transform:translateY(-8px)}}
-@keyframes sweep{from{left:0}to{left:calc(100% - 3px)}}
-
-.span{height:12px;background:var(--line);margin-top:22px;position:relative}
-.span i{position:absolute;inset:0 auto 0 0;background:var(--red)}
-.now{color:var(--red);font-weight:700}
-
-.skills{background:var(--deep);color:#f9edc4}
-.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(28px,6vw,88px)}
-.sk h3{color:#f4c430;font-size:22px;margin-bottom:12px}
-.sk li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;padding:11px 0;border-top:1px solid #3a5a56}
-.sk li b{font-size:clamp(19px,1.8vw,24px);font-weight:700;font-stretch:110%}
-.sk li span{color:#b9cdc4;font-size:15px}
-
-.tl ol{list-style:none;margin-top:28px}.tl ol>li{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:6px 32px;padding:22px 0;border-top:1px solid var(--line)}.tl ol>li:last-child{border-bottom:1px solid var(--line)}
-.tl .d{color:var(--soft);font-variant-numeric:tabular-nums;padding-top:4px}.tl h3{font-size:clamp(21px,2vw,26px)}.tl .r{color:var(--soft);margin-top:2px}.tl ul{margin-top:10px;padding-left:18px;max-width:70ch}.tl ul li+li{margin-top:4px}.tl .fly{align-self:start;margin-top:4px;font-size:14px;font-weight:700;color:inherit;white-space:nowrap}
-@media(max-width:760px){.tl ol>li{grid-template-columns:minmax(0,1fr)}.tl .fly{justify-self:start}}
-.lede{color:var(--soft);margin:-8px 0 28px;max-width:60ch}
-article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px clamp(24px,4vw,64px);padding-top:30px;border-top:2px solid var(--ink)}
-article+article{margin-top:56px}
-article h3{font-size:clamp(26px,3vw,40px)}
-article .meta{color:var(--soft);margin-top:14px}
-article p+p,article details p,article blockquote{margin-top:16px}article blockquote{padding-left:18px;border-left:3px solid #f4c430;font-style:italic}article .ref{color:var(--soft);font-size:14px}article summary{margin-top:16px;cursor:pointer;font-weight:700;list-style:none;display:inline-block;border-bottom:2px solid currentColor}article summary::-webkit-details-marker{display:none}article details[open] .o,article details:not([open]) .c{display:none}article .body{max-width:64ch}
-
-.contact{background:var(--field);color:var(--fieldink)}
-.mail{display:block;font-size:clamp(24px,5.6vw,76px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.1;text-decoration-thickness:.06em;text-underline-offset:.14em;margin-bottom:28px;overflow-wrap:anywhere}
-.contact .row{align-items:center;gap:18px}
-footer{background:var(--deep);color:#d8e2d3;padding:22px max(5vw,16px);font-size:15px}
-footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-
-@media(max-width:960px){.plot{grid-column:span 6!important}.plot.wide{grid-column:span 12!important}}
-@media(max-width:820px){
-.hero{padding-top:28px}.hero h1{font-size:clamp(40px,11vw,76px)}.hero p{margin:14px 0 18px}
-.stop{align-items:flex-end;min-height:170svh;padding-bottom:20px}.card{width:100%;padding:20px}
-article{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.plot{grid-column:span 12!important}.sk,.about{grid-template-columns:minmax(0,1fr)}.about img{width:190px}
-nav{gap:8px;flex-wrap:wrap}nav .links{order:3;width:calc(100% + 14px);margin:0 -7px;gap:0;justify-content:space-between}nav .links a{font-size:15px;padding:10px 7px}nav button{margin-left:auto}html{scroll-padding-top:120px}.hero{height:calc(100svh - 106px)}.card{font-size:15px}.card li{margin-top:5px}
-.facts{gap:14px;grid-template-columns:minmax(0,1fr)}.facts>div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.facts b{font-size:21px}.facts span{font-size:14px}}
-@media(max-width:820px){.skip{bottom:auto;top:calc(var(--navh,106px) + 12px);font-size:14px;padding:8px 14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:640px){
+ body{font-size:16px}
+ nav .w{gap:14px}.links{gap:14px}.links a span{display:none}.links a{font-size:13px}.links a.x{display:none}
+ .grid{grid-template-columns:minmax(0,1fr)}.grid .proj.wide{grid-column:auto}.more{grid-template-columns:minmax(0,1fr)}
+ .facts{grid-template-columns:minmax(0,1fr)}.spec{grid-template-columns:minmax(0,1fr)}.spec div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+ .hero{min-height:auto;padding-top:56px}
+}
+@media(max-width:380px){.links a.y{display:none}}
 </style>
 </head>
 <body>
-<nav>
-  <a class="brand" href="#top">Enes Şahin</a>
+<nav><div class="w">
+  <a class="brand" href="#top">enes<b>.</b>sahin</a>
   <div class="links">
-    <a href="#projects" data-en="Projects">Projeler</a>
-    <a href="#experience" data-en="Experience">Deneyim</a>
-    <a href="#skills" data-en="Skills">Beceriler</a>
-    <a href="#writing" data-en="Writing">Yazılar</a>
-    <a href="#contact" data-en="Contact">İletişim</a>
+    <a href="#experience"><span>01</span><i data-en="experience">deneyim</i></a>
+    <a href="#projects"><span>02</span><i data-en="projects">projeler</i></a>
+    <a class="x" href="#skills"><span>03</span><i data-en="skills">beceriler</i></a>
+    <a class="x" href="#writing"><span>04</span><i data-en="writing">yazılar</i></a>
+    <a class="y" href="#contact"><span>05</span><i data-en="contact">iletişim</i></a>
   </div>
   <button id="lang" aria-label="Switch to English">EN</button>
-</nav>
+</div></nav>
 
-<div class="flight" id="flight">
-<div class="sky"><canvas id="world" aria-hidden="true"></canvas><div id="stops"></div><a class="skip" href="#about" data-en="Skip the flight ↓">Uçuşu atla ↓</a></div>
 <header class="hero" id="top">
-  <h1>Muhammed<br>Enes Şahin</h1>
-  <p data-en="Software engineer in Ankara. I build enterprise web applications with Java and Spring Boot, and I am interested in artificial intelligence.">Ankara’da yazılım mühendisiyim. Java ve Spring Boot ile kurumsal web uygulamaları geliştiriyorum, yapay zekâyla ilgileniyorum.</p>
-  <div class="row">
-    <a class="btn full" id="cv" href="#" download hidden data-en="Download CV">CV’yi indir</a>
-    <a class="btn" href="#projects" data-en="See my projects">Projelerime bak</a>
-    <button id="pilot" data-en="Fly the drone">İHA’yı sen uçur</button>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="w">
+    <div class="kicker" data-en="// software engineer · ankara">// yazılım mühendisi · ankara</div>
+    <h1>Muhammed<br>Enes Şahin</h1>
+    <p class="lead" data-en-html="I build <b>enterprise web applications</b> with Java and Spring Boot, and I am interested in <b>bringing AI into real products</b>.">Java ve Spring Boot ile <b>kurumsal web uygulamaları</b> geliştiriyorum, <b>yapay zekâyı gerçek ürünlere taşımakla</b> ilgileniyorum.</p>
+    <div class="cta">
+      <a class="btn pri" href="#projects" data-en="See my work →">Projelerime bak →</a>
+      <a class="btn" id="cv" href="#" download hidden data-en="Download CV ↓">CV’yi indir ↓</a>
+      <a class="btn" href="https://github.com/Menesahin7" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/muhammed-enes-%C5%9Fahin-088469221/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <dl class="spec">
+      <div><dt data-en="Now">Şu an</dt><dd><span class="live" aria-hidden="true"></span><span data-en="TÜBİTAK BİLGEM, candidate researcher">TÜBİTAK BİLGEM, aday araştırmacı</span></dd></div>
+      <div><dt data-en="Stack">Teknolojiler</dt><dd>Java, Spring Boot, Python, React, Node.js</dd></div>
+      <div><dt data-en="Focus">İlgi alanı</dt><dd data-en="Applied AI, secure systems">Uygulamalı yapay zekâ, güvenli sistemler</dd></div>
+      <div><dt data-en="Education">Eğitim</dt><dd data-en="Bilkent University, Computer Science">Bilkent Üniversitesi, Bilgisayar Bilimi</dd></div>
+    </dl>
   </div>
-  <dl class="glance">
-    <dt data-en="Now">Şu an</dt><dd data-en="TÜBİTAK BİLGEM, candidate researcher">TÜBİTAK BİLGEM, aday araştırmacı</dd>
-    <dt data-en="Stack">Teknolojiler</dt><dd>Java, Spring Boot, Python, React, Node.js</dd>
-    <dt data-en="Interest">İlgi alanı</dt><dd data-en="Bringing AI into real products">Yapay zekâyı gerçek ürünlere taşımak</dd>
-    <dt data-en="Education">Eğitim</dt><dd data-en="Bilkent University, Computer Science">Bilkent Üniversitesi, Bilgisayar Bilimi</dd>
-    <div class="ln"><a href="https://github.com/Menesahin7" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/muhammed-enes-%C5%9Fahin-088469221/" target="_blank" rel="noopener">LinkedIn</a><a href="#contact" data-en="Email">E-posta</a></div>
-  </dl>
-  <div class="hint" data-en="Drag a balloon to change the route, scroll down to fly along.">Balonu sürükle, rota değişsin. Aşağı kaydır, birlikte uçalım.</div>
 </header>
-<div id="route"></div>
-<div class="hud" role="status"><b id="score">0/5</b><span data-en="Pass through the rings. Steer with the arrow keys or by dragging.">Halkalardan geç. Ok tuşlarıyla ya da sürükleyerek yönlendir.</span><button id="exit" data-en="Land">İniş yap</button></div>
-</div>
 
 <main>
-<section class="band" id="about"><div class="in about">
-  <img src="portrait.jpg" alt="Muhammed Enes Şahin" width="316" height="440">
-  <div>
-    <h2 data-en="From an idea to working software">Fikirden çalışan yazılıma</h2>
-    <p data-en="I graduated from Bilkent University. Today I build enterprise web applications with Java and Spring Boot at TÜBİTAK BİLGEM. Before that, at TEI, I developed AI models and integrated them into internal company systems.">Bilkent Üniversitesi mezunuyum. Bugün TÜBİTAK BİLGEM’de Java ve Spring Boot ile kurumsal web uygulamaları geliştiriyorum. Daha önce TEI’de yapay zekâ modelleri geliştirip şirket içi sistemlere entegre ettim.</p>
-    <p data-en="I have worked across many layers: web front ends and back ends, C++ services, Android apps and FPGA hardware. In national competitions such as Teknofest I also worked where software meets electronics and mechanics. What interests me most is turning AI into something people actually use inside real products.">Web’in ön ve arka yüzünden C++ servislerine, Android uygulamalarından FPGA donanımına kadar farklı katmanlarda çalıştım. Teknofest gibi ulusal yarışmalarda da yazılımın elektronik ve mekanikle buluştuğu işlerde yer aldım. En çok ilgimi çeken konu, yapay zekâyı gerçek ürünlerin içinde insanların kullandığı bir şeye dönüştürmek.</p>
-    <div class="facts">
-      <div><b>BİLGEM</b><span data-en="Where I work now">Şu an çalıştığım yer</span></div>
-      <div><b data-en="AI">Yapay zekâ</b><span data-en="Python, OpenCV, PaddleOCR at TEI">TEI’de Python, OpenCV, PaddleOCR</span></div>
-      <div><b data-en="3rd place">Üçüncülük</b><span data-en="TEI JetKod Hackathon, 2025">TEI JetKod Hackathon, 2025</span></div>
+<section class="s" id="about"><div class="w">
+  <div class="about rv">
+    <figure><img src="portrait.jpg" alt="Muhammed Enes Şahin" width="316" height="440"><figcaption>ankara, tr</figcaption></figure>
+    <div class="txt">
+      <h2 data-en="From an idea to working software">Fikirden çalışan yazılıma</h2>
+      <p style="margin-top:22px" data-en="I graduated from Bilkent University. Today I build enterprise web applications with Java and Spring Boot at TÜBİTAK BİLGEM. Before that, at TEI, I developed AI models and integrated them into internal company systems.">Bilkent Üniversitesi mezunuyum. Bugün TÜBİTAK BİLGEM’de Java ve Spring Boot ile kurumsal web uygulamaları geliştiriyorum. Daha önce TEI’de yapay zekâ modelleri geliştirip şirket içi sistemlere entegre ettim.</p>
+      <p data-en="I have worked across many layers: web front ends and back ends, C++ services, Android apps and FPGA hardware. In national competitions such as Teknofest I also worked where software meets electronics and mechanics. What interests me most is turning AI into something people actually use inside real products.">Web’in ön ve arka yüzünden C++ servislerine, Android uygulamalarından FPGA donanımına kadar farklı katmanlarda çalıştım. Teknofest gibi ulusal yarışmalarda da yazılımın elektronik ve mekanikle buluştuğu işlerde yer aldım. En çok ilgimi çeken konu, yapay zekâyı gerçek ürünlerin içinde insanların kullandığı bir şeye dönüştürmek.</p>
+      <div class="facts">
+        <div><b>BİLGEM</b><span data-en="where I work now">şu an çalıştığım yer</span></div>
+        <div><b data-en="AI">Yapay zekâ</b><span data-en="Python, OpenCV, PaddleOCR">Python, OpenCV, PaddleOCR</span></div>
+        <div><b data-en="3rd place">Üçüncülük</b><span>TEI JetKod Hackathon ’25</span></div>
+      </div>
     </div>
   </div>
 </div></section>
 
-<section class="band tl" id="experience"><div class="in"><h2 data-en="Experience at a glance">Kısaca deneyimim</h2><ol id="tl"></ol></div></section>
+<section class="s" id="experience"><div class="w">
+  <div class="sh rv"><div class="n"><b>01</b> / <span data-en="experience">deneyim</span></div><h2 data-en="Where I have worked">Nerelerde çalıştım</h2></div>
+  <ol class="jobs" id="jobs"></ol>
+</div></section>
 
-<section class="band work" id="projects"><div class="in"><h2 data-en="Things I have built">Yaptığım işler</h2></div></section>
-<div class="plots" id="plots"></div>
+<section class="s" id="projects"><div class="w">
+  <div class="sh rv"><div class="n"><b>02</b> / <span data-en="projects">projeler</span></div><h2 data-en="Selected work">Seçili işler</h2></div>
+  <div id="feat"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
 
-<section class="band skills" id="skills"><div class="in"><h2 data-en="What I use, and where I used it">Ne kullanıyorum, nerede kullandım</h2><div class="sk" id="sk"></div></div></section>
+<section class="s" id="skills"><div class="w">
+  <div class="sh rv"><div class="n"><b>03</b> / <span data-en="skills">beceriler</span></div><h2 data-en="What I use, and where I used it">Ne kullanıyorum, nerede kullandım</h2></div>
+  <div class="sk" id="sk"></div>
+</div></section>
 
-<section class="band" id="writing"><div class="in"><h2 data-en="Writing">Yazılar</h2><p class="lede" data-en="Personal essays I write outside of software, in Turkish.">Yazılım dışında kendim için yazdığım denemeler.</p><div id="posts"></div></div></section>
+<section class="s" id="writing"><div class="w">
+  <div class="sh rv"><div class="n"><b>04</b> / <span data-en="writing">yazılar</span></div><h2 data-en="Writing">Yazılar</h2><p class="sub" data-en="Personal essays I write outside of software, in Turkish.">Yazılım dışında kendim için yazdığım denemeler.</p></div>
+  <div class="posts" id="posts"></div>
+</div></section>
 
-<section class="band contact" id="contact"><div class="in">
-  <h2 data-en="Write to me">Bana yaz</h2>
-  <a class="mail" href="mailto:menesahin7@gmail.com">menesahin7@gmail.com</a>
-  <div class="row"><a class="btn" href="https://www.linkedin.com/in/muhammed-enes-%C5%9Fahin-088469221/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Menesahin7" target="_blank" rel="noopener">GitHub</a><a class="btn" id="cv2" href="#" download hidden data-en="Download CV">CV’yi indir</a><button id="copy" data-en="Copy address">Adresi kopyala</button><span data-en="Ankara, Türkiye">Ankara, Türkiye</span></div>
+<section class="s contact" id="contact"><div class="w">
+  <div class="sh rv"><div class="n"><b>05</b> / <span data-en="contact">iletişim</span></div><h2 data-en="Write to me">Bana yaz</h2></div>
+  <div class="body rv">
+    <a class="mail" href="mailto:menesahin7@gmail.com">menesahin7@gmail.com</a>
+    <div class="cta">
+      <button class="btn" id="copy" data-en="Copy address">Adresi kopyala</button>
+      <a class="btn" id="cv2" href="#" download hidden data-en="Download CV ↓">CV’yi indir ↓</a>
+      <a class="btn" href="https://www.linkedin.com/in/muhammed-enes-%C5%9Fahin-088469221/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/Menesahin7" target="_blank" rel="noopener">GitHub ↗</a>
+      <span class="loc" data-en="Ankara, Türkiye · open to good conversations">Ankara, Türkiye · iyi sohbetlere açığım</span>
+    </div>
+  </div>
 </div></section>
 </main>
-<footer><div class="in"><span>Muhammed Enes Şahin</span><a href="#top" data-en="Back to the top">Başa dön</a></div></footer>
+<footer><div class="w"><span>© 2026 Muhammed Enes Şahin</span><a href="#top" data-en="back to top ↑">başa dön ↑</a></div></footer>
 
 <script>
-{
-/* ───────── İÇERİK: siteyi güncellemek için burayı düzenle. Her metin ["Türkçe","English"]. ───────── */
+const CV="Muhammed-Enes-Sahin-CV.pdf";
 
-// Yeni yazı eklemek için bu listenin başına bir kayıt ekle.
+const PROJECTS=[
+ {name:["Zero Trust dosya paylaşımı","Zero Trust file sharing"],when:["TEI JetKod Hackathon üçüncüsü, Aralık 2025","3rd place, TEI JetKod Hackathon, December 2025"],
+  text:["Dört kişilik takımımızla, merkezi sunucuya güvenmeyen eşler arası bir kurumsal dosya paylaşım sistemi geliştirdik. Dosyalar en az üç parçaya bölünüyor, her parça ayrı şifrelenip farklı eşlerde saklanıyor. Hiçbir eş dosyanın tamamını ya da içeriğini görmüyor. Anahtar değişimi ML-KEM ile, şifreleme AES-256-GCM ile yapılıyor ve her bağlantı JWT ile ayrıca doğrulanıyor.","With our four-person team we built a peer-to-peer enterprise file sharing system that does not trust a central server. Files are split into at least three chunks, each chunk is encrypted separately and stored on different peers, so no peer ever holds a whole file or sees its contents. Keys are exchanged with ML-KEM, data is encrypted with AES-256-GCM, and every connection is verified separately with JWT."],
+  more:[["Çift faktörlü kimlik doğrulama","Two-factor authentication"],["Şifreli denetim günlükleri","Encrypted audit logs"],["Kurum içi şifreli mesajlaşma","Encrypted internal messaging"],["Python’dan kullanılabilen Rust ara katmanı (PyO3, Maturin)","A Rust middleware usable from Python (PyO3, Maturin)"]],
+  tags:[["Rust","Rust"],["Tokio","Tokio"],["ML-KEM","ML-KEM"],["AES-256-GCM","AES-256-GCM"],["SQLite","SQLite"]]},
+ {name:["Bilkent Navigator","Bilkent Navigator"],when:["Ekim 2024 – Şubat 2025","October 2024 – February 2025"],
+  text:["Kampüs turu başvurularını, rehber planlamasını, öğrenci–danışman iletişimini ve etkinlikleri tek yerde toplayan web uygulaması. Onaylar ve e‑posta bildirimleri otomatik; öğrenci ve danışman gibi her rolün kendi arayüzü var.","A web application that brings campus tour bookings, guide scheduling, student–counselor communication and events together. Approvals and email notifications are automated, and each role, such as student, counselor or advisor, has its own interface."],tags:[["React","React"],["Node.js","Node.js"],["MongoDB","MongoDB"]]},
+ {name:["Canlı kamera izleme sistemi","Live camera monitoring"],when:["AutoDidactic Technologies, Ağustos – Eylül 2024","AutoDidactic Technologies, August – September 2024"],
+  text:["Birden çok IP kamerayı canlı izleyen ve kaydeden sistem. Kamera kaydı ve ayarları için yönetim paneli, rol tabanlı erişim ve kimlik doğrulamalı video akışı geliştirdim.","A system that monitors and records multiple IP cameras live. I built the management panel for registering and configuring cameras, role-based access control and authenticated video streams."],tags:[["RBAC","RBAC"],["Canlı yayın","Real-time streaming"],["SQLite","SQLite"]]},
+ {name:["Zorlu havada 360° görüntü","360° imaging in harsh weather"],when:["Ms Spektral, Haziran – Temmuz 2025","Ms Spektral, June – July 2025"],
+  text:["Zorlu hava koşullarında net görüntü almayı amaçlayan proje. Alt sistemler arası veri akışı için C++ log sunucusunu, 360° kamera dönüşünün kontrol betiğini ve panoramik görüntüleme arayüzünü yazdım.","A project aimed at getting clear images in difficult weather. I wrote the C++ log server that improved data flow between subsystems, the script controlling 360° camera rotation and the panoramic viewer."],tags:[["C++","C++"],["JavaScript","JavaScript"],["HTML","HTML"]]},
+ {name:["Bilconnect","Bilconnect"],when:["Şubat – Temmuz 2023","February – July 2023"],
+  text:["Bilkent kampüsünde yeni insanlarla tanışmak için Android uygulaması. Ekip projesiydi, ön yüzünü ben tamamladım.","An Android app for meeting new people on the Bilkent campus. It was a team project and I completed the front end."],tags:[["Java","Java"],["Android Studio","Android Studio"],["GitHub","GitHub"]]},
+ {name:["Basys3 üzerinde UART","UART on Basys3"],when:["Ağustos – Eylül 2024","August – September 2024"],
+  text:["UART protokolünü SystemVerilog ile Basys3 FPGA kartında gerçekledim. Birden çok kart birbiriyle 115200 baud hızında haberleşiyor.","I implemented the UART protocol in SystemVerilog on the Basys3 FPGA board, letting multiple boards talk to each other at 115200 baud."],tags:[["SystemVerilog","SystemVerilog"],["FPGA","FPGA"]]}
+];
+
+const JOBS=[
+ {org:"TÜBİTAK BİLGEM",role:["Aday araştırmacı","Candidate researcher"],from:[2026,8],pts:[
+  ["Java, Spring Framework ve Spring Boot ile kurumsal ölçekte web uygulamaları geliştiriyorum.","I develop enterprise-level web applications with Java, Spring Framework and Spring Boot."],
+  ["Full stack geliştirici olarak hem ön yüzde hem arka yüzde çalışıyorum.","I work on both the front end and the back end as a full stack developer."],
+  ["İş mantığı, veritabanı entegrasyonu, hata ayıklama, test ve bakım süreçlerinde yer alıyorum.","I take part in business logic, database integration, debugging, testing and maintenance."]]},
+ {org:"TEI",role:["Aday mühendis","Candidate engineer"],from:[2026,3],to:[2026,8],pts:[
+  ["Şirket içi sistemlerde kullanılan yapay zekâ modellerini geliştirdim, iyileştirdim ve iş süreçlerine entegre ettim.","I developed and improved AI models used in internal company systems and integrated them into business processes."],
+  ["Python, OpenCV ve PaddleOCR ile çalıştım.","I worked with Python, OpenCV and PaddleOCR."]]},
+ {org:"Ms Spektral",role:["Stajyer","Intern"],from:[2025,6],to:[2025,7],pts:[
+  ["C++ log sunucusu, 360° kamera kontrolü ve panoramik görüntüleme arayüzü geliştirdim.","I built a C++ log server, 360° camera control and a panoramic image viewer."]]},
+ {org:"AutoDidactic Technologies",role:["Stajyer","Intern"],from:[2024,8],to:[2024,9],pts:[
+  ["IP kameralar için canlı izleme, kayıt ve yönetim sistemi tasarlayıp geliştirdim.","I designed and developed a live monitoring, recording and management system for IP cameras."]]}
+];
+
+const SKILLS=[
+ [["Arka yüz","Back end"],[["Java, Spring Boot","TÜBİTAK BİLGEM"],["Rust, Tokio","JetKod Hackathon"],["Node.js","Bilkent Navigator"],["C++","Ms Spektral"],["MongoDB, SQLite","Navigator, AutoDidactic"]]],
+ [["Ön yüz ve mobil","Front end and mobile"],[["React","Bilkent Navigator"],["JavaScript, HTML","Ms Spektral"],[["Java, Android","Java, Android"],"Bilconnect"],[["Yönetim panelleri","Admin panels"],"AutoDidactic"]]],
+ [["Yapay zekâ","Artificial intelligence"],[["Python, OpenCV, PaddleOCR","TEI"],[["Model geliştirme ve iyileştirme","Model development and improvement"],"TEI"],[["Modelleri iş süreçlerine entegre etme","Integrating models into business processes"],"TEI"]]],
+ [["Mühendislik pratikleri","Engineering practice"],[[["Test ve hata ayıklama","Testing and debugging"],"BİLGEM, Navigator"],[["Rol tabanlı erişim, kimlik doğrulama","Role-based access, authentication"],"AutoDidactic"],[["Zero Trust, ML-KEM, AES-256-GCM","Zero Trust, ML-KEM, AES-256-GCM"],"JetKod Hackathon"],["Git, GitHub","Bilconnect"],["SystemVerilog, FPGA","Basys3 UART"]]]
+];
+
 const POSTS=[
 {
 "title": [
@@ -298,105 +340,61 @@ const POSTS=[
 }
 ];
 
-const PROJECTS=[
- {w:7,bg:"#10302f",ink:"#f9edc4",art:"mesh",name:["Zero Trust dosya paylaşımı","Zero Trust file sharing"],when:["TEI JetKod Hackathon üçüncüsü, Aralık 2025","3rd place, TEI JetKod Hackathon, December 2025"],
-  text:["Dört kişilik takımımızla, merkezi sunucuya güvenmeyen eşler arası bir kurumsal dosya paylaşım sistemi geliştirdik. Dosyalar en az üç parçaya bölünüyor, her parça ayrı şifrelenip farklı eşlerde saklanıyor. Hiçbir eş dosyanın tamamını ya da içeriğini görmüyor. Anahtar değişimi ML-KEM ile, şifreleme AES-256-GCM ile yapılıyor ve her bağlantı JWT ile ayrıca doğrulanıyor.","With our four-person team we built a peer-to-peer enterprise file sharing system that does not trust a central server. Files are split into at least three chunks, each chunk is encrypted separately and stored on different peers, so no peer ever holds a whole file or sees its contents. Keys are exchanged with ML-KEM, data is encrypted with AES-256-GCM, and every connection is verified separately with JWT."],
-  more:[["Çift faktörlü kimlik doğrulama","Two-factor authentication"],["Şifreli denetim günlükleri","Encrypted audit logs"],["Kurum içi şifreli mesajlaşma","Encrypted internal messaging"],["Python’dan kullanılabilen Rust ara katmanı (PyO3, Maturin)","A Rust middleware usable from Python (PyO3, Maturin)"]],
-  tags:[["Rust","Rust"],["Tokio","Tokio"],["ML-KEM","ML-KEM"],["AES-256-GCM","AES-256-GCM"],["SQLite","SQLite"]]},
- {w:5,bg:"#f4c430",ink:"#10302f",art:"campus",name:["Bilkent Navigator","Bilkent Navigator"],when:["Ekim 2024 – Şubat 2025","October 2024 – February 2025"],
-  text:["Kampüs turu başvurularını, rehber planlamasını, öğrenci–danışman iletişimini ve etkinlikleri tek yerde toplayan web uygulaması. Onaylar ve e‑posta bildirimleri otomatik; öğrenci ve danışman gibi her rolün kendi arayüzü var.","A web application that brings campus tour bookings, guide scheduling, student–counselor communication and events together. Approvals and email notifications are automated, and each role, such as student, counselor or advisor, has its own interface."],tags:[["React","React"],["Node.js","Node.js"],["MongoDB","MongoDB"]]},
- {w:4,bg:"#bb3f1a",ink:"#fff",art:"cams",name:["Canlı kamera izleme sistemi","Live camera monitoring"],when:["AutoDidactic Technologies, Ağustos – Eylül 2024","AutoDidactic Technologies, August – September 2024"],
-  text:["Birden çok IP kamerayı canlı izleyen ve kaydeden sistem. Kamera kaydı ve ayarları için yönetim paneli, rol tabanlı erişim ve kimlik doğrulamalı video akışı geliştirdim.","A system that monitors and records multiple IP cameras live. I built the management panel for registering and configuring cameras, role-based access control and authenticated video streams."],tags:[["RBAC","RBAC"],["Canlı yayın","Real-time streaming"],["SQLite","SQLite"]]},
- {w:4,bg:"#9fd0cc",ink:"#10302f",art:"pano",name:["Zorlu havada 360° görüntü","360° imaging in harsh weather"],when:["Ms Spektral, Haziran – Temmuz 2025","Ms Spektral, June – July 2025"],
-  text:["Zorlu hava koşullarında net görüntü almayı amaçlayan proje. Alt sistemler arası veri akışı için C++ log sunucusunu, 360° kamera dönüşünün kontrol betiğini ve panoramik görüntüleme arayüzünü yazdım.","A project aimed at getting clear images in difficult weather. I wrote the C++ log server that improved data flow between subsystems, the script controlling 360° camera rotation and the panoramic viewer."],tags:[["C++","C++"],["JavaScript","JavaScript"],["HTML","HTML"]]},
- {w:4,bg:"#f0dfae",ink:"#10302f",art:"chat",name:["Bilconnect","Bilconnect"],when:["Şubat – Temmuz 2023","February – July 2023"],
-  text:["Bilkent kampüsünde yeni insanlarla tanışmak için Android uygulaması. Ekip projesiydi, ön yüzünü ben tamamladım.","An Android app for meeting new people on the Bilkent campus. It was a team project and I completed the front end."],tags:[["Java","Java"],["Android Studio","Android Studio"],["GitHub","GitHub"]]},
- {w:12,bg:"#2b6238",ink:"#fff",art:"uart",name:["Basys3 üzerinde UART","UART on Basys3"],when:["Ağustos – Eylül 2024","August – September 2024"],
-  text:["UART protokolünü SystemVerilog ile Basys3 FPGA kartında gerçekledim. Birden çok kart birbiriyle 115200 baud hızında haberleşiyor.","I implemented the UART protocol in SystemVerilog on the Basys3 FPGA board, letting multiple boards talk to each other at 115200 baud."],tags:[["SystemVerilog","SystemVerilog"],["FPGA","FPGA"]]}
-];
+const EDU={org:["Bilkent Üniversitesi","Bilkent University"],role:["Bilgisayar Bilimi lisans","BSc in Computer Science"],years:"2021 – 2026",pts:[["Bilconnect, Basys3 UART ve Bilkent Navigator bu yılların projeleri.","Bilconnect, Basys3 UART and Bilkent Navigator are projects from these years."]]};
 
-// CV: PDF dosyasının adı, örneğin "cv.pdf". Boşsa CV düğmeleri görünmez.
-const CV="Muhammed-Enes-Sahin-CV.pdf";
-
-// from/to: [yıl, ay]. to yoksa "devam ediyor" demektir ve çubuk kendiliğinden uzar.
-const JOBS=[
- {org:"TÜBİTAK BİLGEM",role:["Aday araştırmacı","Candidate researcher"],from:[2026,8],pts:[
-  ["Java, Spring Framework ve Spring Boot ile kurumsal ölçekte web uygulamaları geliştiriyorum.","I develop enterprise-level web applications with Java, Spring Framework and Spring Boot."],
-  ["Full stack geliştirici olarak hem ön yüzde hem arka yüzde çalışıyorum.","I work on both the front end and the back end as a full stack developer."],
-  ["İş mantığı, veritabanı entegrasyonu, hata ayıklama, test ve bakım süreçlerinde yer alıyorum.","I take part in business logic, database integration, debugging, testing and maintenance."]]},
- {org:"TEI",role:["Aday mühendis","Candidate engineer"],from:[2026,3],to:[2026,8],pts:[
-  ["Şirket içi sistemlerde kullanılan yapay zekâ modellerini geliştirdim, iyileştirdim ve iş süreçlerine entegre ettim.","I developed and improved AI models used in internal company systems and integrated them into business processes."],
-  ["Python, OpenCV ve PaddleOCR ile çalıştım.","I worked with Python, OpenCV and PaddleOCR."]]},
- {org:"Ms Spektral",role:["Stajyer","Intern"],from:[2025,6],to:[2025,7],pts:[
-  ["C++ log sunucusu, 360° kamera kontrolü ve panoramik görüntüleme arayüzü geliştirdim.","I built a C++ log server, 360° camera control and a panoramic image viewer."]]},
- {org:"AutoDidactic Technologies",role:["Stajyer","Intern"],from:[2024,8],to:[2024,9],pts:[
-  ["IP kameralar için canlı izleme, kayıt ve yönetim sistemi tasarlayıp geliştirdim.","I designed and developed a live monitoring, recording and management system for IP cameras."]]}
-];
-
-const SKILLS=[
- [["Arka yüz","Back end"],[["Java, Spring Boot","TÜBİTAK BİLGEM"],["Rust, Tokio","JetKod Hackathon"],["Node.js","Bilkent Navigator"],["C++","Ms Spektral"],["MongoDB, SQLite","Navigator, AutoDidactic"]]],
- [["Ön yüz ve mobil","Front end and mobile"],[["React","Bilkent Navigator"],["JavaScript, HTML","Ms Spektral"],[["Java, Android","Java, Android"],"Bilconnect"],[["Yönetim panelleri","Admin panels"],"AutoDidactic"]]],
- [["Yapay zekâ","Artificial intelligence"],[["Python, OpenCV, PaddleOCR","TEI"],[["Model geliştirme ve iyileştirme","Model development and improvement"],"TEI"],[["Modelleri iş süreçlerine entegre etme","Integrating models into business processes"],"TEI"]]],
- [["Mühendislik pratikleri","Engineering practice"],[[["Test ve hata ayıklama","Testing and debugging"],"BİLGEM, Navigator"],[["Rol tabanlı erişim, kimlik doğrulama","Role-based access, authentication"],"AutoDidactic"],[["Zero Trust, ML-KEM, AES-256-GCM","Zero Trust, ML-KEM, AES-256-GCM"],"JetKod Hackathon"],["Git, GitHub","Bilconnect"],["SystemVerilog, FPGA","Basys3 UART"]]]
-];
-
-// Uçuş durakları: önce üniversite, sonra işler eskiden yeniye. Beşten fazla durak için scene.js içindeki STOPS da uzatılmalı.
-const FLIGHT=[{org:["Bilkent Üniversitesi","Bilkent University"],short:"Bilkent",year:2021,role:["Bilgisayar bilimi, 2021–2026","Computer science, 2021–2026"],pts:[["Yolculuk burada başladı. Bilconnect, Basys3 UART ve Bilkent Navigator bu yılların projeleri.","The journey started here. Bilconnect, Basys3 UART and Bilkent Navigator are projects from these years."]]},...[...JOBS].reverse()];
-
-/* ───────── ÇİZİMLER ───────── */
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.querySelector(s),SV=(v,b)=>`<svg viewBox="0 0 ${v}" aria-hidden="true">${b}</svg>`;
-const lock=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-8-3V-9A8 8 0 0 1 8-9V-3" fill="none" stroke="#10302f" stroke-width="4"/><rect x="-13" y="-4" width="26" height="19" rx="3" fill="#10302f"/><circle cy="5" r="3" fill="#f4c430"/></g>`;
-const ART={
- mesh:()=>{const n=[[60,130],[170,40],[190,215],[310,120],[400,40],[410,215]],e=[[0,1],[0,2],[1,3],[2,3],[3,4],[3,5],[1,4],[2,5],[1,2],[4,5]];
-  return SV("460 260",e.map(([a,b])=>`<path d="M${n[a]}L${n[b]}" stroke="#3f6b66" stroke-width="5"/>`).join('')+`<path d="M60 130L170 40 310 120 410 215" fill="none" stroke="#f4c430" stroke-width="6" stroke-dasharray="18 7" class="a-dash"/>${RM?'<g transform="translate(240 80) rotate(30)">':'<g><animateMotion dur="5s" repeatCount="indefinite" path="M60 130L170 40 310 120 410 215"/>'}<path d="M-15-20H7L16-11V20H-15Z" fill="#fffdf6"/><path d="M7-20V-11H16Z" fill="#b9cdc4"/><path d="M-8-4H8M-8 4H8M-8 12H3" stroke="#10302f" stroke-width="3"/></g>`+n.map(([x,y],i)=>`<circle cx="${x+4}" cy="${y+6}" r="32" fill="#071d1d"/><circle class="a-pulse" style="animation-delay:${i*.4}s" cx="${x}" cy="${y}" r="32" fill="${i%2?'#f4c430':'#9fd0cc'}"/>${lock(x,y-2,.95)}`).join(''))},
- campus:()=>SV("400 260",`<path d="M0 190L150 110 400 200 250 290Z" fill="#d9a41c"/><path d="M30 190L205 130 370 205" fill="none" stroke="#fff3c4" stroke-width="13" stroke-linejoin="round"/>${[[70,120,74,60],[215,88,86,64],[270,172,64,44]].map(([x,y,w,h])=>`<path d="M${x} ${y}l${w/2}-20 ${w/2} 20v${h}l-${w/2} 20-${w/2}-20Z" fill="#bb3f1a"/><path d="M${x+w/2} ${y+20}l${w/2}-20v${h}l-${w/2} 20Z" fill="#8f2e10"/><path d="M${x} ${y}l${w/2}-20 ${w/2} 20-${w/2} 20Z" fill="#f7e3ae"/><path d="M${x+8} ${y+18}l${w/2-16} 11M${x+8} ${y+34}l${w/2-16} 11" stroke="#fff3c4" stroke-width="5"/>`).join('')}${[[40,214],[172,196],[196,212],[356,160]].map(([x,y])=>`<ellipse cx="${x+8}" cy="${y+12}" rx="16" ry="6" fill="#b5830d"/><circle cx="${x}" cy="${y}" r="14" fill="#2b6238"/><circle cx="${x-4}" cy="${y-5}" r="7" fill="#4f8a3c"/>`).join('')}<g class="a-bob"><path d="M258 72C232 42 232 4 258 4S284 42 258 72Z" fill="#10302f"/><circle cx="258" cy="28" r="10" fill="#f4c430"/></g>${RM?'':'<circle r="7" fill="#e8511f" stroke="#fff3c4" stroke-width="3"><animateMotion dur="7s" repeatCount="indefinite" path="M30 190L205 130 370 205L205 130Z"/></circle>'}`),
- cams:()=>SV("400 260",`<defs><clipPath id="cp3"><path d="M12 127H192V234H12Z"/></clipPath><clipPath id="cpm"><rect width="392" height="246" rx="8"/></clipPath></defs><rect x="8" y="14" width="392" height="246" rx="8" fill="#7c260c"/><rect width="392" height="246" rx="8" fill="#10302f"/><g><path d="M12 12H192V119H12Z" fill="#9fd0cc"/><path d="M12 119V84L70 60 120 90 192 66V119Z" fill="#2b6238"/><path d="M82 119L104 76H112L150 119Z" fill="#f0dfae"/><path d="M200 12H380V119H200Z" fill="#f4c430"/><path d="M226 119V50H290V119Z" fill="#bb3f1a"/><path d="M290 119V50L330 66V119Z" fill="#8f2e10"/><path d="M238 64h14v14h-14zM264 64h14v14h-14zM238 90h14v14h-14zM264 90h14v14h-14z" fill="#fff3c4"/><path d="M12 127H192V234H12Z" fill="#f0dfae"/><path d="M12 204H192V234H12Z" fill="#b59b5d"/><g clip-path="url(#cp3)"><g class="a-drive"><path d="M48 208V184Q50 178 62 176L80 158H122L142 176 160 182V208Z" fill="#0f6e78"/><path d="M84 163H99V176H71ZM104 163H119L132 176H104Z" fill="#dff1ee"/><circle cx="76" cy="208" r="12" fill="#10302f"/><circle cx="134" cy="208" r="12" fill="#10302f"/></g></g><path d="M200 127H380V234H200Z" fill="#0f6e78"/><path d="M262 234V148H318V234Z" fill="#f9edc4"/><path d="M290 148H318V234H290Z" fill="#d9c68c"/><circle cx="308" cy="192" r="4" fill="#10302f"/></g><g clip-path="url(#cpm)"><rect class="a-scan" width="392" height="22" fill="#fff" opacity=".1"/></g>${[[28,28],[216,28],[28,143],[216,143]].map(([x,y],i)=>`<circle class="a-blink" style="animation-delay:${i*.33}s" cx="${x}" cy="${y}" r="6" fill="#e8511f" stroke="#fff" stroke-width="2"/>`).join('')}`),
- pano:()=>SV("400 260",`<defs><clipPath id="pc"><path d="M0 34Q200 74 400 34V176Q200 216 0 176Z"/></clipPath></defs><g clip-path="url(#pc)"><path d="M0 0H400V260H0Z" fill="#f7e3ae"/><circle class="a-pulse" cx="292" cy="92" r="24" fill="#e8511f"/><path d="M0 150L80 80 140 130 220 66 300 140 350 104 400 140V260H0Z" fill="#0f6e78"/><path d="M220 66L300 140 270 150 232 104Z" fill="#0b565f"/><path d="M80 80L140 130 110 140 88 108Z" fill="#0b565f"/><path d="M0 170Q120 136 220 168T400 158V260H0Z" fill="#2b6238"/><g class="a-fog"><path d="M-160 0H186L164 260H-160Z" fill="#dcebe8" opacity=".86"/><path d="M0 92H110M30 118H150M0 146H96" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g></g><path class="a-fog" d="M186 60L170 204" stroke="#10302f" stroke-width="4"/><ellipse cx="200" cy="236" rx="74" ry="13" fill="none" stroke="#10302f" stroke-width="4" stroke-dasharray="10 7" class="a-turn"/><path d="M180 214H220V244H180Z" fill="#10302f"/><circle cx="200" cy="228" r="9" fill="#f4c430"/><circle cx="200" cy="228" r="4" fill="#10302f"/>`),
- chat:()=>SV("460 260",`<g transform="rotate(-7 160 140)"><rect x="98" y="12" width="134" height="250" rx="18" fill="#c9b26f"/><rect x="88" y="4" width="134" height="250" rx="18" fill="#10302f"/><rect x="97" y="16" width="116" height="226" rx="9" fill="#fffdf6"/><circle cx="155" cy="74" r="32" fill="#9fd0cc"/><circle cx="155" cy="68" r="12" fill="#bb3f1a"/><path d="M133 97Q155 72 177 97 155 113 133 97Z" fill="#bb3f1a"/><path d="M122 126H188M134 142H176" stroke="#10302f" stroke-width="7" stroke-linecap="round"/><rect class="a-pulse" x="112" y="190" width="86" height="32" rx="6" fill="#f4c430"/><path d="M144 206H166M155 195V217" stroke="#10302f" stroke-width="5"/></g><g transform="rotate(6 330 140)"><rect x="262" y="22" width="134" height="250" rx="18" fill="#c9b26f"/><rect x="252" y="14" width="134" height="250" rx="18" fill="#10302f"/><rect x="261" y="26" width="116" height="226" rx="9" fill="#fffdf6"/><path class="a-pop" style="animation-delay:0s" d="M272 50H340Q348 50 348 58V80Q348 88 340 88H284L272 98Z" fill="#9fd0cc"/><path class="a-pop" style="animation-delay:.9s" d="M368 108H300Q292 108 292 116V148Q292 156 300 156H356L368 166Z" fill="#bb3f1a"/><path class="a-pop" style="animation-delay:1.8s" d="M272 178H326Q334 178 334 186V202Q334 210 326 210H284L272 220Z" fill="#9fd0cc"/><path class="a-pop" style="animation-delay:0s" d="M286 64H332M286 76H316" stroke="#10302f" stroke-width="4"/><path class="a-pop" style="animation-delay:.9s" d="M304 124H354M304 138H338" stroke="#fff" stroke-width="4"/><path class="a-pop" style="animation-delay:1.8s" d="M286 194H318" stroke="#10302f" stroke-width="4"/></g>`),
- uart:()=>`<div class="uart"><label for="ch"><input id="ch" maxlength="2" autocomplete="off"><span>${t(["Bir harf yaz, hattaki sinyalini gör","Type a letter to see its signal on the wire"])}</span></label><div class="wave" id="wave"></div><output id="wout" for="ch"></output></div>`
-};
-
-/* ───────── METİNLER VE DİL ───────── */
-let L=0,letter='E';try{L=localStorage.getItem('lang')==='en'?1:0}catch{}
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let L=0;try{L=localStorage.getItem('lang')==='en'?1:0}catch{}
 const t=v=>Array.isArray(v)?v[L]:v;
-const fixed=[...document.querySelectorAll('[data-en]')].map(e=>[e,[e.textContent,e.dataset.en]]);
-const now=new Date(),mi=([y,m])=>(y-2024)*12+m-8,END=mi([now.getFullYear(),now.getMonth()+1])+1;
-const md=([y,m])=>new Date(y,m-1,15).toLocaleDateString(L?'en-GB':'tr-TR',{month:'long',year:'numeric'});
-function wave(){
-  const c=new TextEncoder().encode(letter)[0],bits=[...Array(8)].map((_,i)=>c>>i&1),f=[1,0,...bits,1,1];
-  $('#wave').innerHTML=f.map((b,i)=>`<i style="--d:${i}" class="${b?'h':'l'}${i&&f[i-1]!==b?' e':''}"></i>`).join('')+f.map((b,i)=>`<span style="--d:${i}">${i&&i<11?b:''}</span>`).join('');
-  $('#wout').textContent=t([`0x${c.toString(16).toUpperCase()}: start biti, en düşük bitten başlayan 8 veri biti, stop biti (8N1). 115200 baud’da toplam 86,8 µs sürer.`,`0x${c.toString(16).toUpperCase()}: a start bit, 8 data bits with the lowest first, then a stop bit (8N1). At 115200 baud it takes 86.8 µs in total.`]);
-}
+const md=([y,m])=>new Date(y,m-1,15).toLocaleDateString(L?'en-GB':'tr-TR',{month:'short',year:'numeric'});
+const fixed=[...document.querySelectorAll('[data-en],[data-en-html]')].map(e=>[e,e.innerHTML]);
+
 function render(){
   document.documentElement.lang=L?'en':'tr';
-  for(const[e,v]of fixed)e.textContent=v[L];
-  $('#lang').textContent=L?'TR':'EN';$('#lang').ariaLabel=L?'Türkçeye geç':'Switch to English';
-  $('#plots').innerHTML=PROJECTS.map((p,i)=>`<section class="plot${p.w>6?' wide':''}" style="--dl:${(i%3)*.09}s;grid-column:span ${p.w};background:${p.bg};color:${p.ink}">${ART[p.art]()}<h3>${t(p.name)}</h3><div class="when">${t(p.when)}</div><p>${t(p.text)}</p>${p.more?`<ul class="more">${p.more.map(x=>`<li>${t(x)}</li>`).join('')}</ul>`:''}<div class="tags">${p.tags.map(x=>`<span>${t(x)}</span>`).join('')}</div></section>`).join('');
-  $('#route').innerHTML=FLIGHT.map(j=>{const a=j.from&&mi(j.from),b=j.to?mi(j.to)+1:END;return`<section class="stop"><div class="card"><h3>${t(j.org)}</h3><div class="role">${t(j.role)}${j.from?`, ${md(j.from)} – ${j.to?md(j.to):`<span class="now">${t(['devam ediyor','present'])}</span>`}</div><div class="span" aria-hidden="true"><i style="left:${a/END*100}%;width:${(b-a)/END*100}%"></i>`:''}</div><ul>${j.pts.map(x=>`<li>${t(x)}</li>`).join('')}</ul></div></section>`}).join('');
-  const sd=d=>new Date(d[0],d[1]-1,15).toLocaleDateString(L?'en-GB':'tr-TR',{month:'short',year:'numeric'});
-  $('#tl').innerHTML=FLIGHT.map((j,i)=>[j,i]).reverse().map(([j,i])=>`<li><div class="d">${j.from?`${sd(j.from)} – ${j.to?sd(j.to):t(['bugün','present'])}`:(t(j.role).match(/\d{4}–\d{4}/)||[j.year])[0]}</div><div><h3>${t(j.org)}</h3><div class="r">${j.from?t(j.role):t(['Bilgisayar Bilimi lisans','BSc in Computer Science'])}</div><ul>${j.pts.map(x=>`<li>${t(x)}</li>`).join('')}</ul></div><a class="fly" href="#route" data-i="${i}">${t(['Haritada gör','See on the map'])}</a></li>`).join('');
-  $('#sk').innerHTML=SKILLS.map(([h,r])=>`<div><h3>${t(h)}</h3><ul>${r.map(([a,b])=>`<li><b>${t(a)}</b><span>${t(b)}</span></li>`).join('')}</ul></div>`).join('');
+  $('#lang').textContent=L?'TR':'EN';$('#lang').setAttribute('aria-label',L?'Türkçeye geç':'Switch to English');
+  for(const[e,tr]of fixed)e.innerHTML=L?(e.dataset.enHtml||e.dataset.en):tr;
+  $('#jobs').innerHTML=[...JOBS,EDU].map(j=>`<li class="rv"><div class="d">${j.years||`${md(j.from)} – ${j.to?md(j.to):`<span class="now">${t(['bugün','present'])}</span>`}`}</div><div><h3>${t(j.org)}</h3><div class="r">${t(j.role)}</div><ul>${j.pts.map(x=>`<li>${t(x)}</li>`).join('')}</ul></div></li>`).join('');
+  const tags=p=>`<div class="tags">${p.tags.map(x=>`<span>${t(x).toLowerCase()}</span>`).join('')}</div>`;
+  const [f,...rest]=PROJECTS;
+  $('#feat').innerHTML=`<article class="feat proj rv"><div class="t"><span class="badge">◆ ${t(['TEI JetKod Hackathon · 3.','TEI JetKod Hackathon · 3rd'])}</span><h3>${t(f.name)}</h3><div class="when">${t(f.when)}</div><p>${t(f.text)}</p><ul class="more">${f.more.map(x=>`<li>${t(x)}</li>`).join('')}</ul>${tags(f)}</div><div class="viz"><canvas id="mesh" aria-hidden="true"></canvas><div class="cap">p2p · ${t(['şifreli parçalar','encrypted chunks'])} · ml-kem</div></div></article>`;
+  $('#grid').innerHTML=rest.map((p,i)=>`<article class="proj rv${rest.length%2&&i===rest.length-1?' wide':''}"><div class="i">${String(i+2).padStart(2,'0')}</div><h3>${t(p.name)}</h3><div class="when">${t(p.when)}</div><p>${t(p.text)}</p>${tags(p)}</article>`).join('');
+  $('#sk').innerHTML=SKILLS.map(([h,r])=>`<div class="rv"><h3>${t(h)}</h3><ul>${r.map(([a,b])=>`<li><b>${t(a)}</b><span>${t(b)}</span></li>`).join('')}</ul></div>`).join('');
   const para=x=>x.startsWith('> ')?`<blockquote>${x.slice(2).split(' / ').join('<br>')}</blockquote>`:`<p>${x}</p>`;
-  $('#posts').innerHTML=POSTS.map(p=>`<article lang="tr"><div><h3>${t(p.title)}</h3><div class="meta">${t(p.meta)}</div></div><div class="body">${para(p.body[0])}<details><summary><span class="o">${t(["Devamını oku","Read the rest"])}</span><span class="c">${t(["Kapat","Close"])}</span></summary>${p.body.slice(1).map(para).join('')}<p class="ref">${t(["Kaynak","Source"])}: ${p.ref}</p></details></div></article>`).join('');
-  const ch=$('#ch');ch.value=letter;ch.onfocus=()=>ch.select();ch.oninput=()=>{const v=[...ch.value].pop();if(v){letter=v;ch.value=v;wave()}};
-  wave();watchPlots();
+  $('#posts').innerHTML=POSTS.map(p=>`<article class="rv" lang="tr"><div class="meta">${t(p.meta).replace('Deneme · ','').replace('Essay in Turkish · ','')}</div><div class="txt"><h3>${t(p.title)}</h3>${para(p.body[0])}<details><summary><span class="o">${t(['devamını oku ↓','read the rest ↓'])}</span><span class="c">${t(['kapat ↑','close ↑'])}</span></summary>${p.body.slice(1).map(para).join('')}<p class="ref">${t(['kaynak','source'])}: ${p.ref}</p></details></div></article>`).join('');
+  document.querySelectorAll('.rv:not(.seen)').forEach(e=>{e.classList.add('seen');io.observe(e)});
+  mesh.attach($('#mesh'));
 }
-/* projeler: görününce belirsin, görünmezken animasyonlar dursun, fareyle çizim hafifçe kaysın */
-const seen=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting||e.target.classList.contains('in')&&e.boundingClientRect.top<0);const s=e.target.querySelector('svg');if(s&&s.pauseAnimations)e.isIntersecting?s.unpauseAnimations():s.pauseAnimations()}),{threshold:.12});
-function watchPlots(){document.querySelectorAll('.plot').forEach(p=>{seen.observe(p);p.onpointermove=e=>{const r=p.getBoundingClientRect();p.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*-16+'px');p.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*-10+'px')}})}
-// SKILLS satırlarında düz metin çiftleri [ad, yer] olduğundan t() yalnızca iç dizilere uygulanır.
-$('#stops').innerHTML=FLIGHT.map((j,i)=>`<a class="wp" href="#route" data-i="${i}">${j.short||j.org.replace('TÜBİTAK ','').replace(' Technologies','')}<small>${j.year||j.from[0]}</small></a>`).join('');
-const toStop=(i,b='smooth')=>{const c=document.querySelectorAll('.stop .card')[i].getBoundingClientRect(),y=c.top+scrollY;scrollTo({top:innerWidth>820?y+c.height/2-innerHeight/2-20:y+c.height+20-innerHeight,behavior:b})};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href="#route"]');if(a){e.preventDefault();toStop(+(a.dataset.i||0))}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+
+/* Eşler arası ağ: düğümler yavaşça süzülür, kenarlarda şifreli parçalar taşınır. */
+function Net(opts){
+  let cv,cx,W=0,H=0,N=[],P=[],raf=0,vis=true,last=0;
+  const o=Object.assign({count:46,link:150,alpha:1,packets:5,cx:.7},opts);
+  function size(){if(!cv)return;const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);seed()}
+  function seed(){const n=o.fixed?o.count:Math.round(o.count*Math.min(1,W*H/(1200*700))+8);N=[];for(let i=0;i<n;i++){const bias=Math.random()<.7;N.push({x:bias?W*o.cx+(Math.random()-.5)*W*.7:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.12,r:Math.random()<.12?2.6:1.5})}P=[]}
+  function edges(){const E=[];for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<o.link)E.push([a,b,d])}return E}
+  function draw(dt){
+    cx.clearRect(0,0,W,H);
+    for(const n of N){n.x+=n.vx*dt;n.y+=n.vy*dt;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1}
+    const E=edges();
+    for(const[a,b,d]of E){cx.strokeStyle=`rgba(95,212,168,${(1-d/o.link)*.22*o.alpha})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
+    for(const n of N){cx.fillStyle=n.r>2?`rgba(95,212,168,${.9*o.alpha})`:`rgba(200,220,214,${.45*o.alpha})`;cx.beginPath();cx.arc(n.x,n.y,n.r,0,7);cx.fill()}
+    while(P.length<o.packets&&E.length){const e=E[Math.random()*E.length|0];P.push({a:e[0],b:e[1],t:0,s:.004+Math.random()*.004})}
+    for(const p of P){p.t+=p.s*dt;const x=p.a.x+(p.b.x-p.a.x)*p.t,y=p.a.y+(p.b.y-p.a.y)*p.t;cx.fillStyle=`rgba(95,212,168,${o.alpha})`;cx.fillRect(x-2,y-2,4,4)}
+    P=P.filter(p=>p.t<1&&Math.hypot(p.a.x-p.b.x,p.a.y-p.b.y)<o.link*1.2);
+  }
+  function loop(ts){raf=requestAnimationFrame(loop);if(!vis)return;const dt=Math.min(3,(ts-last)/16.7||1);last=ts;draw(dt)}
+  const vo=new IntersectionObserver(es=>{vis=es[0].isIntersecting});
+  return{attach(c){if(!c)return;if(cv)vo.unobserve(cv);cv=c;cx=c.getContext('2d');size();vo.observe(c);if(RM){draw(0)}else if(!raf)raf=requestAnimationFrame(loop)},size}
+}
+const hero=Net({count:70,link:140,alpha:.85,packets:7,cx:.72});
+const mesh=Net({count:30,link:115,alpha:1,packets:8,cx:.5,fixed:true});
+hero.attach($('#net'));
+addEventListener('resize',()=>{hero.size();mesh.size()});
+
 if(CV)for(const a of[$('#cv'),$('#cv2')]){a.href=CV;a.hidden=false}
 render();
-{const fl=$('#flight'),hero=$('#top'),nav=$('nav'),mid=()=>{document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');const h=hero.getBoundingClientRect().bottom,f=fl.getBoundingClientRect().bottom;document.documentElement.classList.toggle('mid',h<0&&f>innerHeight*.6)};addEventListener('scroll',mid,{passive:true});addEventListener('resize',mid);mid()}
-$('#lang').onclick=()=>{L=1-L;try{localStorage.setItem('lang',L?'en':'tr')}catch{}render();dispatchEvent(new Event('resize'))};
-$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('menesahin7@gmail.com');b.textContent=t(['Kopyalandı','Copied'])}catch{const r=document.createRange();r.selectNodeContents($('.mail'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent=t(['Adres seçildi','Address selected'])}setTimeout(()=>b.textContent=t(['Adresi kopyala','Copy address']),2200)};
-
-}
+$('#lang').onclick=()=>{L=1-L;try{localStorage.setItem('lang',L?'en':'tr')}catch{}render()};
+$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('menesahin7@gmail.com');b.textContent=t(['Kopyalandı ✓','Copied ✓'])}catch{location.href='mailto:menesahin7@gmail.com'}setTimeout(()=>b.textContent=t(['Adresi kopyala','Copy address']),1800)};
 </script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script src="scene.js"></script>
 </body>
 </html>

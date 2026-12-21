@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muhammed Enes Şahin</title>
+<meta name="claude:search" content="Personal portfolio website of software engineer Muhammed Enes Şahin, in Turkish and English. Opens on a 3D landscape of farmland and hot-air balloons; scrolling flies a drone past a landmark for each career stop, balloons can be dragged to replan its route, and visitors can pilot the drone. Covers projects, work experience, skills, writing and contact. Also: personal site, online CV, resume page.">
+<meta name="description" content="Muhammed Enes Şahin, yazılım mühendisi. Java ve Spring Boot ile kurumsal web uygulamaları geliştiriyor, yapay zekâyla ilgileniyor.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#10302f">
+<!-- Paylaşım önizlemesi. Site yayına girince og:image adresini tam adresle değiştir, ör. https://menesahin7.github.io/og.png -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muhammed Enes Şahin, yazılım mühendisi">
+<meta property="og:description" content="Java ve Spring Boot ile kurumsal web uygulamaları geliştiriyorum, yapay zekâyla ilgileniyorum. Projelerim, deneyimim ve yazılarım.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf6,#0b1f20);--ink:light-dark(#10302f,#f3ecd6);--soft:light-dark(#47605c,#a9bdb6);--line:light-dark(#d9d2b8,#2a4645);
+--field:light-dark(#f4c430,#123d3e);--fieldink:light-dark(#10302f,#f9edc4);
+--deep:light-dark(#10302f,#071617);--red:light-dark(#c8401a,#ff8a5f);--track:light-dark(#fffdf6,#0b1f20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h1,h2,h3{font-weight:800;font-stretch:118%;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:clamp(24px,3.5vw,48px)}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #e8511f;outline-offset:3px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+
+nav{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;align-items:center;gap:20px;padding:6px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .brand{font-weight:800;font-stretch:118%;text-decoration:none;white-space:nowrap}
+nav .links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav .links a{flex:none;padding:10px;text-decoration:none;font-weight:500;font-size:16px}
+nav .links a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+button,.btn{font:600 16px/1 Archivo,sans-serif;min-height:46px;padding:0 20px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+nav button{min-height:44px;padding:0 12px;flex:none}
+.btn.full{background:var(--fieldink);border-color:var(--fieldink);color:var(--field)}
+button:hover,.btn:hover{filter:brightness(1.15)}
+
+.flight{position:relative;overflow:clip;background:linear-gradient(light-dark(#f4c430,#0b2433),light-dark(#ffeebb,#2f6f78) 60vh)}
+.sky{position:sticky;top:0;height:100svh;margin-bottom:-100svh;overflow:hidden}
+main{position:relative;z-index:1;background:var(--bg)}
+.sky canvas{width:100%;height:100%;display:block}.sky canvas.flat{object-fit:cover;filter:saturate(.8)}
+.hero{position:relative;height:calc(100svh - 58px);min-height:560px;padding:clamp(28px,7vh,84px) max(5vw,16px,calc(50vw - 620px)) 24px;display:flex;flex-direction:column;color:var(--fieldink)}
+.hero h1{font-size:clamp(42px,7.4vw,108px);line-height:.95}
+.hero p{font-size:clamp(17px,1.45vw,21px);line-height:1.5;max-width:29em;margin:22px 0 24px;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.glance{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:22px 0 0;max-width:34em;font-size:16px;line-height:1.4;background:color-mix(in srgb,var(--bg) 86%,transparent);color:var(--ink);padding:14px 18px;border-radius:8px;backdrop-filter:blur(6px)}
+.glance dt{color:var(--soft);font-weight:500}.glance dd{margin:0;font-weight:700}
+.glance .ln{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
+.glance .ln a{font-weight:700;text-underline-offset:4px}
+.skip{position:fixed;display:none;z-index:15;right:max(5vw,16px);bottom:22px;background:#10302f;color:#fffdf6;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px #0004}.skip:hover{background:#c8401a}.mid .skip{display:block}.flying .skip{display:none!important}
+.hint{margin:auto auto 0 0;background:#fffdf6;color:#10302f;font-size:15px;line-height:1.35;padding:9px 13px;border-radius:5px}
+.wp{position:absolute;left:0;top:0;background:#10302f;color:#fff;padding:5px 10px 6px;border-radius:5px;font-size:14px;line-height:1.2;font-weight:700;text-decoration:none;text-align:center;white-space:nowrap;visibility:hidden}
+.wp small{display:block;font-size:13px;font-weight:400}.wp:hover{background:#c8401a}
+.stop{position:relative;min-height:165svh;display:flex;align-items:center;padding:0 max(5vw,16px,calc(50vw - 620px));pointer-events:none}
+.card{pointer-events:auto;width:min(460px,100%);background:var(--bg);color:var(--ink);border-radius:8px;padding:clamp(22px,2.4vw,34px);font-size:16px;line-height:1.5}
+.card h3{font-size:clamp(26px,2.7vw,38px)}.card .role{margin:8px 0 0;color:var(--soft)}.card .span{margin:18px 0 20px}
+.card li{padding-left:20px;position:relative;margin-top:8px}.card li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;background:var(--red)}
+.hud{display:none;position:fixed;z-index:30;left:0;right:0;bottom:22px;justify-content:center;align-items:center;gap:8px 18px;flex-wrap:wrap;width:max-content;max-width:calc(100% - 32px);margin:auto;background:#10302f;color:#fffdf6;padding:10px 10px 10px 20px;border-radius:8px;font-size:15px;line-height:1.35}
+.hud b{font-size:26px;font-weight:800;font-stretch:118%;color:#f4c430;font-variant-numeric:tabular-nums}
+.flying{overflow:hidden;touch-action:none}.flying .hud{display:flex}.flying .hero>*{visibility:hidden}.flying .flight{user-select:none}
+.no3d #pilot,.no3d .hint{display:none}.no3d .hero h1,.no3d .hero p{background:var(--field);padding:6px 14px;width:fit-content}
+.about{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.about img{width:100%;display:block;aspect-ratio:316/400;object-fit:cover;object-position:top;border-radius:6px;background:#fff}
+.about h2{margin-bottom:22px}
+.about p{max-width:62ch;margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px;padding-top:24px;border-top:2px solid var(--ink)}
+.facts b{display:block;font-size:clamp(24px,2.8vw,36px);font-weight:800;font-stretch:118%;line-height:1.1}
+.facts span{color:var(--soft);font-size:15px;line-height:1.4;display:block;margin-top:6px}
+
+.work{padding-bottom:0}
+.plots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;background:var(--track)}
+.plot{overflow:hidden;display:flex;flex-direction:column;padding:clamp(22px,2.6vw,40px)}
+.plot>svg{width:100%;height:clamp(190px,19vw,270px);margin-bottom:26px;overflow:visible}
+.plot h3{font-size:clamp(23px,2.2vw,32px)}
+.plot .when{font-size:15px;margin:8px 0 14px}
+.plot p{max-width:60ch}
+.more{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;font-size:15px;line-height:1.4}.more li{padding-left:18px;position:relative}.more li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:2px;background:#f4c430}
+@media(max-width:620px){.more{grid-template-columns:minmax(0,1fr)}}
+.tags{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:auto;padding-top:20px;font-weight:700;font-size:15px}
+.wave{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin:14px 0 10px;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
+.wave i{height:72px;border:0 solid #f4c430;font-style:normal}
+.wave .h{border-top-width:4px}.wave .l{border-bottom-width:4px}.wave .e{border-left-width:4px}
+.uart{margin-bottom:26px}
+.uart label{display:flex;align-items:center;gap:12px;font-weight:600}
+.uart input{width:56px;height:52px;text-align:center;font:800 26px Archivo,sans-serif;border:0;border-radius:6px;background:#fffdf6;color:#10302f}
+.uart output{font-size:15px;line-height:1.45;display:block}
+.wave{position:relative}
+@media(prefers-reduced-motion:no-preference){
+ .plot{opacity:0;transform:translateY(48px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--dl,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--dl,0s)}
+ .plot.in{opacity:1;transform:none}
+ .plot>svg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+ .plot:hover>svg{transform:translate(var(--mx,0),var(--my,0)) scale(1.04)}
+ .plot h3{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.plot:hover h3{transform:translateX(6px)}
+ .a-spin{animation:spin 5s linear infinite}
+ .a-dash{animation:dash 1.4s linear infinite}
+ .a-turn{animation:turn 1.2s linear infinite}
+ .a-pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+ .a-bob{animation:bob 1.8s ease-in-out infinite}
+ .a-blink{animation:blink 1.3s steps(1) infinite}
+ .a-drive{animation:drive 5.5s linear infinite}
+ .a-scan{animation:scan 3.4s linear infinite}
+ .a-fog{animation:fog 5s ease-in-out infinite alternate}
+ .a-pop{animation:pop 6s ease-out infinite both}
+ .wave i,.wave span{animation:bit .4s both;animation-delay:calc(var(--d,0)*45ms)}
+ .wave::after{content:"";position:absolute;top:0;left:0;width:3px;height:72px;background:#fffdf6;box-shadow:0 0 14px 2px #f4c430;opacity:.75;animation:sweep 2.6s linear infinite}
+ .plot:not(.in) *,.plot:not(.in) .wave::after{animation-play-state:paused}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes dash{to{stroke-dashoffset:-50}}
+@keyframes turn{to{stroke-dashoffset:-34}}
+@keyframes pulse{50%{transform:scale(1.13)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes blink{50%{opacity:.12}}
+@keyframes drive{from{transform:translateX(-175px)}to{transform:translateX(200px)}}
+@keyframes scan{from{transform:translateY(-30px)}to{transform:translateY(256px)}}
+@keyframes fog{0%,15%{transform:none}100%{transform:translateX(-150px)}}
+@keyframes pop{0%,6%{opacity:0;transform:translateY(12px)}13%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
+@keyframes bit{from{opacity:0;transform:translateY(-8px)}}
+@keyframes sweep{from{left:0}to{left:calc(100% - 3px)}}
+
+.span{height:12px;background:var(--line);margin-top:22px;position:relative}
+.span i{position:absolute;inset:0 auto 0 0;background:var(--red)}
+.now{color:var(--red);font-weight:700}
+
+.skills{background:var(--deep);color:#f9edc4}
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(28px,6vw,88px)}
+.sk h3{color:#f4c430;font-size:22px;margin-bottom:12px}
+.sk li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;padding:11px 0;border-top:1px solid #3a5a56}
+.sk li b{font-size:clamp(19px,1.8vw,24px);font-weight:700;font-stretch:110%}
+.sk li span{color:#b9cdc4;font-size:15px}
+
+.tl ol{list-style:none;margin-top:28px}.tl ol>li{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:6px 32px;padding:22px 0;border-top:1px solid var(--line)}.tl ol>li:last-child{border-bottom:1px solid var(--line)}
+.tl .d{color:var(--soft);font-variant-numeric:tabular-nums;padding-top:4px}.tl h3{font-size:clamp(21px,2vw,26px)}.tl .r{color:var(--soft);margin-top:2px}.tl ul{margin-top:10px;padding-left:18px;max-width:70ch}.tl ul li+li{margin-top:4px}.tl .fly{align-self:start;margin-top:4px;font-size:14px;font-weight:700;color:inherit;white-space:nowrap}
+@media(max-width:760px){.tl ol>li{grid-template-columns:minmax(0,1fr)}.tl .fly{justify-self:start}}
+.lede{color:var(--soft);margin:-8px 0 28px;max-width:60ch}
+article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px clamp(24px,4vw,64px);padding-top:30px;border-top:2px solid var(--ink)}
+article+article{margin-top:56px}
+article h3{font-size:clamp(26px,3vw,40px)}
+article .meta{color:var(--soft);margin-top:14px}
+article p+p,article details p,article blockquote{margin-top:16px}article blockquote{padding-left:18px;border-left:3px solid #f4c430;font-style:italic}article .ref{color:var(--soft);font-size:14px}article summary{margin-top:16px;cursor:pointer;font-weight:700;list-style:none;display:inline-block;border-bottom:2px solid currentColor}article summary::-webkit-details-marker{display:none}article details[open] .o,article details:not([open]) .c{display:none}article .body{max-width:64ch}
+
+.contact{background:var(--field);color:var(--fieldink)}
+.mail{display:block;font-size:clamp(24px,5.6vw,76px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.1;text-decoration-thickness:.06em;text-underline-offset:.14em;margin-bottom:28px;overflow-wrap:anywhere}
+.contact .row{align-items:center;gap:18px}
+footer{background:var(--deep);color:#d8e2d3;padding:22px max(5vw,16px);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media(max-width:960px){.plot{grid-column:span 6!important}.plot.wide{grid-column:span 12!important}}
+@media(max-width:820px){
+.hero{padding-top:28px}.hero h1{font-size:clamp(40px,11vw,76px)}.hero p{margin:14px 0 18px}
+.stop{align-items:flex-end;min-height:170svh;padding-bottom:20px}.card{width:100%;padding:20px}
+article{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.plot{grid-column:span 12!important}.sk,.about{grid-template-columns:minmax(0,1fr)}.about img{width:190px}
+nav{gap:8px;flex-wrap:wrap}nav .links{order:3;width:calc(100% + 14px);margin:0 -7px;gap:0;justify-content:space-between}nav .links a{font-size:15px;padding:10px 7px}nav button{margin-left:auto}html{scroll-padding-top:120px}.hero{height:calc(100svh - 106px)}.card{font-size:15px}.card li{margin-top:5px}
+.facts{gap:14px;grid-template-columns:minmax(0,1fr)}.facts>div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.facts b{font-size:21px}.facts span{font-size:14px}}
+@media(max-width:820px){.skip{bottom:auto;top:calc(var(--navh,106px) + 12px);font-size:14px;padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#top">Enes Şahin</a>
+  <div class="links">
+    <a href="#projects" data-en="Projects">Projeler</a>
+    <a href="#experience" data-en="Experience">Deneyim</a>
+    <a href="#skills" data-en="Skills">Beceriler</a>
+    <a href="#writing" data-en="Writing">Yazılar</a>
+    <a href="#contact" data-en="Contact">İletişim</a>
+  </div>
+  <button id="lang" aria-label="Switch to English">EN</button>
+</nav>
+
+<div class="flight" id="flight">
+<div class="sky"><canvas id="world" aria-hidden="true"></canvas><div id="stops"></div><a class="skip" href="#about" data-en="Skip the flight ↓">Uçuşu atla ↓</a></div>
+<header class="hero" id="top">
+  <h1>Muhammed<br>Enes Şahin</h1>
+  <p data-en="Software engineer in Ankara. I build enterprise web applications with Java and Spring Boot, and I am interested in artificial intelligence.">Ankara’da yazılım mühendisiyim. Java ve Spring Boot ile kurumsal web uygulamaları geliştiriyorum, yapay zekâyla ilgileniyorum.</p>
+  <div class="row">
+    <a class="btn full" id="cv" href="#" download hidden data-en="Download CV">CV’yi indir</a>
+    <a class="btn" href="#projects" data-en="See my projects">Projelerime bak</a>
+    <button id="pilot" data-en="Fly the drone">İHA’yı sen uçur</button>
+  </div>
+  <dl class="glance">
+    <dt data-en="Now">Şu an</dt><dd data-en="TÜBİTAK BİLGEM, candidate researcher">TÜBİTAK BİLGEM, aday araştırmacı</dd>
+    <dt data-en="Stack">Teknolojiler</dt><dd>Java, Spring Boot, Python, React, Node.js</dd>
+    <dt data-en="Interest">İlgi alanı</dt><dd data-en="Bringing AI into real products">Yapay zekâyı gerçek ürünlere taşımak</dd>
+    <dt data-en="Education">Eğitim</dt><dd data-en="Bilkent University, Computer Science">Bilkent Üniversitesi, Bilgisayar Bilimi</dd>
+    <div class="ln"><a href="https://github.com/Menesahin7" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/muhammed-enes-%C5%9Fahin-088469221/" target="_blank" rel="noopener">LinkedIn</a><a href="#contact" data-en="Email">E-posta</a></div>
+  </dl>
+  <div class="hint" data-en="Drag a balloon to change the route, scroll down to fly along.">Balonu sürükle, rota değişsin. Aşağı kaydır, birlikte uçalım.</div>
+</header>
+<div id="route"></div>
+<div class="hud" role="status"><b id="score">0/5</b><span data-en="Pass through the rings. Steer with the arrow keys or by dragging.">Halkalardan geç. Ok tuşlarıyla ya da sürükleyerek yönlendir.</span><button id="exit" data-en="Land">İniş yap</button></div>
+</div>
+
+<main>
+<section class="band" id="about"><div class="in about">
+  <img src="portrait.jpg" alt="Muhammed Enes Şahin" width="316" height="440">
+  <div>
+    <h2 data-en="From an idea to working software">Fikirden çalışan yazılıma</h2>
+    <p data-en="I graduated from Bilkent University. Today I build enterprise web applications with Java and Spring Boot at TÜBİTAK BİLGEM. Before that, at TEI, I developed AI models and integrated them into internal company systems.">Bilkent Üniversitesi mezunuyum. Bugün TÜBİTAK BİLGEM’de Java ve Spring Boot ile kurumsal web uygulamaları geliştiriyorum. Daha önce TEI’de yapay zekâ modelleri geliştirip şirket içi sistemlere entegre ettim.</p>
+    <p data-en="I have worked across many layers: web front ends and back ends, C++ services, Android apps and FPGA hardware. In national competitions such as Teknofest I also worked where software meets electronics and mechanics. What interests me most is turning AI into something people actually use inside real products.">Web’in ön ve arka yüzünden C++ servislerine, Android uygulamalarından FPGA donanımına kadar farklı katmanlarda çalıştım. Teknofest gibi ulusal yarışmalarda da yazılımın elektronik ve mekanikle buluştuğu işlerde yer aldım. En çok ilgimi çeken konu, yapay zekâyı gerçek ürünlerin içinde insanların kullandığı bir şeye dönüştürmek.</p>
+    <div class="facts">
+      <div><b>BİLGEM</b><span data-en="Where I work now">Şu an çalıştığım yer</span></div>
+      <div><b data-en="AI">Yapay zekâ</b><span data-en="Python, OpenCV, PaddleOCR at TEI">TEI’de Python, OpenCV, PaddleOCR</span></div>
+      <div><b data-en="3rd place">Üçüncülük</b><span data-en="TEI JetKod Hackathon, 2025">TEI JetKod Hackathon, 2025</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band tl" id="experience"><div class="in"><h2 data-en="Experience at a glance">Kısaca deneyimim</h2><ol id="tl"></ol></div></section>
+
+<section class="band work" id="projects"><div class="in"><h2 data-en="Things I have built">Yaptığım işler</h2></div></section>
+<div class="plots" id="plots"></div>
+
+<section class="band skills" id="skills"><div class="in"><h2 data-en="What I use, and where I used it">Ne kullanıyorum, nerede kullandım</h2><div class="sk" id="sk"></div></div></section>
+
+<section class="band" id="writing"><div class="in"><h2 data-en="Writing">Yazılar</h2><p class="lede" data-en="Personal essays I write outside of software, in Turkish.">Yazılım dışında kendim için yazdığım denemeler.</p><div id="posts"></div></div></section>
+
+<section class="band contact" id="contact"><div class="in">
+  <h2 data-en="Write to me">Bana yaz</h2>
+  <a class="mail" href="mailto:menesahin7@gmail.com">menesahin7@gmail.com</a>
+  <div class="row"><a class="btn" href="https://www.linkedin.com/in/muhammed-enes-%C5%9Fahin-088469221/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Menesahin7" target="_blank" rel="noopener">GitHub</a><a class="btn" id="cv2" href="#" download hidden data-en="Download CV">CV’yi indir</a><button id="copy" data-en="Copy address">Adresi kopyala</button><span data-en="Ankara, Türkiye">Ankara, Türkiye</span></div>
+</div></section>
+</main>
+<footer><div class="in"><span>Muhammed Enes Şahin</span><a href="#top" data-en="Back to the top">Başa dön</a></div></footer>
+
+<script>
+{
+/* ───────── İÇERİK: siteyi güncellemek için burayı düzenle. Her metin ["Türkçe","English"]. ───────── */
+
+// Yeni yazı eklemek için bu listenin başına bir kayıt ekle.
+const POSTS=[
+{
+"title": [
+"Kendimde Kayboldum",
+"Lost in Myself"
+],
+"meta": [
+"Deneme · 3 dk okuma",
+"Essay in Turkish · 3 min read"
+],
+"ref": "Can, Bilal. İnsanlığın Ağlama Tarihine Giriş. Hece Yayınları, 2021.",
+"body": [
+"Bir söz ilişti gözüme kitap aralandığı anda. Sorular sordurarak derinlere götürürken beni, etrafımdan, benden ve bizden çalındığımı hissettim. Ekşi bir limonun suratımızı ekşitmesi gibi içim bir garip oldu o anda. Yaşamak nedir? Baloncuklar patladı, şimşekler çaktı kafamın derinliklerinde. Yaşamak mutlu olmak mıdır, huzurlu olmak mıdır yoksa var olmak mıdır? Kendimce yanıtlar bulmaya çalıştıkça daha da kayboldum içimde. Kendimce düzenlediğim mahkemenin hem davacı hem de davalı koltuğunda oturmak yüzümde sebepsiz bir gülümsemeye yol açarken, kimsenin haklı çıkamayışı canımı acıtıyordu. Ne davacının ne de davalının kazanamayışı cevapların yetersiz olduğu hissini uyandırınca tekrar en başa döndüm. Her şeyi hayat gibi en başında aradım. O an gözüme ilişen o sözde arayışıma devam ettim. Bilal Can “İnsanlığın Ağlama Tarihine Giriş” adlı kitabında şöyle diyordu: “Ve yaşamak gülmenin doruğunda ağlamayı sevmektir.” (69) Gülmenin doruğu ne demekti, neden ağlamayı sevmeliydik ve gülmenin doruğunda ağlamayı sevmek olur muydu? Sözü yanlış mı anladım diye düşünmeye başlamışken yeni düşünceler birer kar tanesi gibi dökülüyordu zihnime. Ardından fark ettim, yaşamak sevmektir diyordu şair. Yaşamak sevmekten ve sevgiden geçiyordu. Sevmeliydi her insan önce kendini sonra dünyasını ardından da gülmeyi ve ağlamayı. Sevmeliydi insan bugün neyi sevebiliyorsa çünkü ancak o şekilde yaşayacak insan ve insan o zaman insan kalacak.",
+"Yüzünün gülmesini istiyor hep insanoğlu. Hayatın anlamını mutlulukta arıyor. Ancak bu sadece tek gözle yol bulmaya benzer. Hayat yalnızca güldüğümüz, mutlu olduğumuz zamanlar değil, sevdiğimiz sevildiğimiz ağladığımız zamanlardır da aynı zamanda. Yaşamak mutlu olmak için sebepler aranacak bir oyun değildir. Her ağlamamızla yeni şeyler öğrendiğimiz, yeni deneyimler edindiğimiz, yeni insanlar tanıdığımız ve düşe kalka ilerlediğimiz bir süreçtir. Ben bunları söylerken Bilal Can ne düşünüyordu acaba? Yaşamak gülmenin doruğunda ağlamayı sevmektir derken daha neleri dahil ediyordu yaşamanın içerisine? Yaşamayı daha da öğrenmek istedim. Gülmenin doruklarına ulaşmak istedim. Oradan kendime, dünyama ve gülmelerime bakmak istedim. Oradan nasıl görünüyor acaba dünya diye düşüncelere daldım. Çocukken attığımız kahkahalar, gülmekten karnımıza giren ağrıları anımsadım o esnada. Acaba biz büyürken yaşamayı mı unutuyorduk? Yaşamak çocuk olmak mıydı yoksa çocuk kalmak mıydı? Bence yaşamak içindeki çocuğu yaşatmaktı. Bilal Can şöyle diyordu şiirinde:",
+"> “Sen büyüme çocuk biz seni kalbimize astık / Büyüyenlerin çocukluğu kalmıyor bu kentlerde” (90)",
+"Çocukluğu kalmayan insan yaşayamıyordu. Çünkü bir çocuk için yaşamanın değeri gezmek, görmek, denemek, öğrenmek ve düştüğü zaman bile gülerek devam etmektir. Büyüdükçe hedeflerimize olan heves ve hırslarımız yüzünden içimizdeki çocuğa yavaş yavaş veda ediyoruz. İçimizdeki çocuğa veda etmenin bedeliyse bize eğlenemediğimiz, gezip göremediğimiz ve öğrenemediğimiz monoton ve sıkıcı günler olarak geri dönüyor.",
+"Sorularla cevaplar çarpışmaya devam ederken hala cevabına kavuşamamanın hasretiyle yanıp tutuşan ağlamayı sevmek fikri cevabını bulmamı istiyordu. Döndüm, bir etrafıma bir kendime baktım. Uzunca bir zamandır ağlamamıştım. Neden acaba diye düşünürken büyüdüm dedim. Maalesef ben içimdeki çocuğu yaşatamadığımı fark ettim. Ağladığım zamanlara gitmeliydim. Çocukluğum gözlerimde canlandı. Saçlarımı kestirince çıkışta giden saçlarım için ağlayışlarım, çikolatamı kardeşimin yediğini görünce ağlayışlarım geldi aklıma. Ne kadar güzelmiş dedim yüzümde ufak bir gülümsemeyle. Fark etmeden ağlamalarımı sevdim o esnada. Çocukken yaptığımız her şeyin binlerce mantıklı sebebi olmayışı, nasıl istiyorsak öyle yapışımız yaşamak demekmiş gibi geliyor artık. Büyüdükçe büründüğümüz içten pazarlığımız, sırf belki beni de işe alır diye sevmediğimiz insanlara yanaşma gayretimiz ve daha niceleri bana o çocukluktaki ağlamalarımı sevdirdi. Keşke daha çok ağlasaydım da bugünkü ben olmasaydım. Yine güzele güzel, çirkine çirkin deseydim ve düştüğüm zaman kahkahalarla kalkıp koşmaya devam edebilseydim. İşte o zaman tırmanabilirdim belki gülmenin doruklarına. Yaşamak neymiş hissederdim her zerremde. Bir çocuk misali sonu gelmeyen hıçkırıkları, kahkahalarla bölmek isterdim. Bugün dert ettiğimiz tüm zorlukları aslında bizim zorlaştırdığımızı görebilmeyi isterdim. Çocuklar gibi şen olup gülmek ve güldürmek isterdim. Mutlu olmak için sebepler aramak yerine çocuklar gibi mutlu olduğumuz için sebepler bulalım. Hayatın yoruculuğunda önce kendimizi sonra gülmelerimizi ardından da ağlamalarımızı sevelim."
+]
+},
+{
+"title": [
+"Bilemediğim Esnada",
+"In a Moment I Couldn’t Tell"
+],
+"meta": [
+"Deneme · 3 dk okuma",
+"Essay in Turkish · 3 min read"
+],
+"ref": "Curtis, Richard. Zamanda Aşk. Working Title Films, 2013. Film.",
+"body": [
+"İnsan ne kadar aciz kalıyor çoğu zaman. Sadece bakakalıyoruz. Bazen geri almak istiyoruz, bazen hemen geçsin istiyoruz. Bazen gitmek istiyoruz, bazen kalmak istiyoruz. Her zaman yaşayamadığımıza bir özlem duyuyoruz. Peki; bu hayatı kim yaşıyor aslında, kim gerçekten istediğini yaşıyor. Yoksa her istek, yeni bir istenç için bir varış noktası mıdır? Hep daha fazlasını istemek için mi yaşıyoruz? Ne zaman doyacağız ve ne zaman var olacağız? Çoğu zaman da en önemlisi ne zaman gerçekten yaşayacağız? Onun bunun peşinde savrularak geçen ömürler kalıyor her zaman geriye. Sürekli zamanı tutmayı, durdurmayı planlıyoruz içten içe. Ama hiç kimse bu zamanı yaşamayı ve geçirmeyi düşünmüyor. Ya gelecekte yaşıyor hayalleriyle kılıç kalkan oynayarak ya da geçmişte yaşıyor batan geminin güvertesine bağlanmışçasına. Her an önümüze bakmalıyız derken kendimizi şaşırdık. Ufuktan ötesi görülemeyecekken biz atmosferi aştık uzayda gezmeye kalktık. Ben neyim, ne yaşıyorum demeden yaşıyoruz sadece adına yaşamak denilsin diye.",
+"Günlerimizi ırmaktan su içermişçesine döke saça kullanıyoruz. Asla bitip tükenmeyecek, asla sonu gelmeyecekmişçesine harcayıp ardından giden zamanlarımıza üzülüyoruz. Geri almak istiyoruz ve dalıyoruz beyhude düşüncelere. Düşüncelerimize esir olmuş zaman sıkışıyor. Geçmek bilmiyor adeta, alıp gitmiyor içimizdeki derdi ve kederi. Bazense bir cam kenarının sarhoşluğunda saatleri götürüyor yaşanamadan. Hayallere tutunup bulutlarda dinlenirken bilemiyoruz zamanı. Hep başka diyarda, başka zamanlarda yaşıyoruz. Belki de hep başka diyarlarda yaşamamızın en büyük sebebi kendimizi dürüstçe sevemememizdir. Eğer daha önce öğrenememişsek sevgi ne demektir, hissetmediysek anne şefkatini ve baba güvenini sevemiyoruz kendimizi, hâliyle de yaşantımızı. Hep başka diyarlarda başka zamanlarda olmak istiyoruz. En huzurlu olmamız gereken yerlerde daralıyor, yaşamak istemiyoruz durmadan üzerimize gelen zamanı. Geçmişle olan bitmek bilmez savaşımıza her an devam ediyoruz. Başımıza iyi bir olay geldiği zaman asla değerini bilmiyor, hep daha fazlasını istiyoruz. Hemen çok daha güzellerinin gelmesini hayal edip hülyalara dalmaya başlıyoruz. Ama hiçbirimiz denemiyoruz zamanla akıp gitmeyi, neler geldiyse görmeyi, neler verdiyse sevmeyi ve kabullenmeyi ve en önemlisi de mutlu olmayı. Ofisteki yapmaktan nefret ettiğimiz bir çalışmanın bile keyif verici olabileceği gerçeği asla düşmüyor aklımıza. Geçmişle boğuşup geleceğe kendini bırakmak o kadar kolay geliyor ki bizlere, asla zamana kafa tutmayı düşünmüyoruz. “Zamanda Aşk” adlı sinema filminde deneyimli bir zaman yolcusu olan babanın yeni zaman yolcusu olmuş oğluna en büyük tavsiyesi aynı sıkıcı, monoton günü tekrar ve tekrar yaşamasıydı. Bunu bilerek yaşadığı her seferde bitse de eve gitsek diye görülen tüm işlerde bulunan ama bilinmeyen gizli mutluluğu, o anın tekrar asla aynı şekilde yaşanamayacağını ve yaşarken hep keyif alınabileceğini gördü. Yaşadığı o günün ardından her anın farkında olarak ve hayatın gizlerini ortaya çıkararak yaşamaya başlayan başrol bir daha zamanda yolculuk yapmadı. Yeter ki biz geçen her ânın değerini bilelim. Ne ânı yakalamaya ne de geçenleri anımsamaya çalışalım.",
+"Küllüğe düşerken sigaranın külleri, dumanı göğe yükseliyordu. Hangisi doğrusunu yapıyordu acaba? Hangisini takip etmeliydi insan, geçmişiyle savaşmaktan bitap düşüp ardından da yanıp kül olup küllüğe mi düşmeli yoksa asla sahip olamayacağı gökyüzüne sahip olmak için göğe mi yükselmeli dumanlar gibi? Yanmalı insan. Küllükte duran sigara olmalı, yanıp düşen ve asla geri gelmeyecek küllerinin olduğunu bilmeli. Tutunsa göklere çıkabilecekmiş gibi dumanı olduğunu bilmeli ama asla bırakmamalı yanmayı çünkü biz yanmadıkça ne duman çıkacak gökyüzüne ne de küller düşecek ardından. Sen yaşamadıkça bu hayatı ne anıların olacak ders alabileceğin ne de hayallerin olacak seni çok daha güzel yerlere götürebilecek. Ânı yaşayamadığımız her an ya dumanlarla sarmaş dolaş gökyüzüne yükselip kaybolup gideceğiz ya da geçmişin karanlık çukurunda kendi üzerimizi örteceğiz. Bu yüzden hayatın her ânının değerini bilip yaşamalıyız. Bence zaman yaşamanın kendisidir, yaşam anların birikimidir ve eğer bir an varsa o da şu andır."
+]
+},
+{
+"title": [
+"Varlığım Varlığınıza Armağan Olsun",
+"May My Being Be a Gift to Yours"
+],
+"meta": [
+"Deneme · 4 dk okuma",
+"Essay in Turkish · 4 min read"
+],
+"ref": "Kaur, Rupi. Bu Beden Benim Evim. Pegasus Yayınları, 2022.",
+"body": [
+"Hepimiz düştük ömür denen bu yapbozun içine, tam merkezine. İçinde olunca seçemiyoruz parçaları. Neyi nereye koymalıyız, nasıl yapsak da birleştirsek tüm parçaları? Bir uğraştır alıp gidiyor bizleri. Saatleri, günleri hatta bazen haftaları bile fark edemiyoruz. Tüm hayatımızın amacı yapbozun her parçasının doğru yerinde olması ve en güzel şekilde tamamlanması ama hiç kimse yerleştirdiği her parçanın yapbozun bitimine bir adım daha yaklaştırdığını fark etmiyor. Parçanın doğru yerinde olmasından ziyade parçayı nasıl yerleştirdiğimizin, kimlerle neler deneyimleyerek yerleştirdiğimizin önemini anlayamıyor. Herkes bittiği zaman en güzel benim yapbozum görünmeli diyerek başkalarının yapbozlarından parçalar çalmaya devam ediyor. Bir döngüye dalıyoruz ardından. Hiç bitmeyecekmiş gibi yerleştirdiğimiz parçaların bir gün sonu geliyor ve bakakalıyoruz oracıkta. Hatırlamakla yetiniyoruz eski parçaları yerleştirmeye çalışmalarımızı. Maalesef gözümüzde sadece son hali canlanıyor yapbozun. Yerleştirme çabalarımız, gülmelerimiz ağlamalarımız olmadan anımsıyoruz. Anılarımızın en büyük eksiği kendimiz oluyoruz aniden. Oysa yerleştiremediğimiz parçaları da anımsayabilmeliydik. Getirdiği güzellikleri, hayatımıza olan dokunuşlarını hissedebilmeliydik yolun sonunda. Son parçalara geldikçe yerleştirmek istemiyoruz daha fazla. En güzel benimki olmayıversin de son parçaları daha mutlu yerleştireyim derdine düşüyoruz. Beşeriz, şaşıyoruz. Hayatı anlamadan anlatmaya çalışıyoruz. Ne olduğunu bilmeden süslemeye çalışıyoruz. Biteceğini unutup hızlandırıyoruz. Vakit gelip bitiş görününce kendimize dönüyoruz ve soruyoruz. Ben kimdim, ne yaptım ve ne yapmalıydım? Cevapları hakkında düzinelerce kitap yazılabilecek sorular son iki parçaya geldiğimizde düşüyor aklımıza. Nasıl oluyor da böyle bir koşuşturmacanın, böyle bir yarış pistinin içine doğuyoruz? Nasıl oluyor da biz karar veremezken bile bizim yapbozumuzun yine en güzel olması için çalışılıyor? Ben neden buradayım ve duramıyorum?",
+"Ömür diye adlandırılan yapboza düşen her insan gibi yönlendiriliyoruz. Nasıl yapmalıyız, hangi parçadan başlamalıyız? Her şey bize tek tek dayatılıyor. Bir şeyler yapmaya başlıyoruz ne yaptığımızı bilmeden. Annem öğrenemedi diye 2 yaşındayken piyanonun başına oturtuluyorum. Dedem izin vermedi diye babamın gidemediği futbol kamplarına 5 yaşında gönderiliyorum. Artık doğan her çocuğu olamadığımız benliğimiz gibi görerek bir koşuşturmaca içinde hayallerimize zorluyoruz. Haliyle yenidoğan bebek şaşıramadan işleyişe katılıyor. Daha içmek istediği suyu bile söylerken zorlanan çocuklar havuzlara gönderiliyor sevip sevmediği sorgulanmadan. Bu şekilde doğan her çocuğu kendi hedefleri doğrultusunda koşturmak isteyen aileler çocuğa yarış atı muamelesi yapıyor. Yeni doğan her insana karşı alınan bu tutumla beraber seri üretim insanlar yaygınlaştı. Aynı şeyleri seven, sadece birileri buna moda dediği için aynı kıyafetleri giyen, o markadan kahve içmeden kendine gelemeyen seri üretim insanlar olmuştuk. Seri üretim insanların sayılarının artmasının ardından makineleşme yüksek bir hızla arttı. Artık makineleşiyorduk. Ne yapacağı daha doğmadan bile karar verilen, toplumda kendini ve ailesini en prestijli şekilde temsil edecek bir konuma getirmeye çalışan yandan kurmalı birer oyuncağa, makineye dönüşüyoruz. Gelen her nesil büyüklerinin isteyip de yapamadığı neler varsa onları yapmaya ve onların mükemmel düşüncelerine uymaya zorlanıyor. Hâliyle kendi duyguları bastırılmış bugünün çocuğu, bastırık arzularını kendinden sonraki nesle aktarıyor. Tüm bu çarklar böyle dönerken insanlar birer birer yapbozun son parçalarına geliyor ve başta sorduğumuz tüm o zor soruları kendilerine soruyor. Ardından belki kendi içine çekildiği ve bugüne kadar neler yaptığını düşündüğü pişmanlıklar havuzuna dalıyor ve boğulmamaya çalışıyor. Sonunda son iki parçayı o kadar yavaş yerleştirmek istiyor ki, o yapboz asla bitmesin istiyor ki yaptıklarını düzeltebilsin ve yanlış giden çarklara bir dur diyebilsin. Hayatın aslında parçaları en doğru şekilde yerleştirmek değil de onları sevdikleriyle beraber eğlenerek ve bir şeyler paylaşarak yerleştirmek olduğunu anlıyor. Artık ne kendi yapbozunun güzelliğinin ne de başkalarının yapbozunun güzelliğinin önemi kalıyor onun için. Hayatının son demlerine gelmiş kişi hayatında ilk defa yaşamak istiyor. Sevmek, sevilmek ve bir şeyler paylaşmak, belki içten bir sarılma bekliyor. Önceleri yapbozla uğraşmadığı her saniye boşa geçmiş gibi gelirken artık kapısından gelecek bir insanın sıcaklığında uyuyakalıyor. İnsanın bu çaresizliğini, kaybolmuşluğunu ve kaybedişini “Bu Beden Benim Evim” adlı eserinde gün yüzüne çıkarıyor Rupi Kaur.",
+"> “Kayboluyorum, / Varmak istediğim yeri aradıkça / Olduğum yerin güzelliğini görmeyi / Hep unutuyorum.” (110)",
+"İçinde insan öğütücü çarklara sahip ömür adlı yapboza birdenbire ve istemsizce daldığımız anda bilemiyoruz kendimizi ve ne yapmamız gerektiğini. Aslına bakıldığında ömür bir okumadır. Sana çizilen hayatı okumak ve ona göre yaşamaktır. Hayatın her evresi aslında kendince bize hayatı anlatıyor. Bebektik görmeye başladık ve sorduk, hayat öğrenmektir ve bilmektir. Çocuktuk güldük ve çokça oyunlar oynadık, hayat eğlenmektir ve sevmektir. Gençtik daha derin sorular sorduk sadece bizim bilebileceğimiz, hayat sorgulamaktır ve kafa yormaktır. Büyüdük çalışmaya başladık, hayat bir mücadeledir. Yaşlandık kendi içimize çekildik ve bahçe yaptık, hayat dinlenmektir. İhtiyarladık kalkamaz olduk yerimizden. Anladık ki hayat eğlenerek öğrenirken, etrafını sorgularken dinlenmeye çalışma mücadelesidir. Ömür sadece yüksek başarılar, hanlar, hamamlar, statü ve benzeri şeyler üzerine kurulabilecek kadar değersiz bir bütün değildir. Hele ki başkalarının hayallerini yaşamak için hiç de ucuz değildir. Ömür herkesin yapmaya çalıştığı gibi yapbozunu en güzel şekline getirmek değil; nasıl yerleştirildiğine odaklanılması gereken, sadece başarıların değil iyi dostların ve anıların da biriktirilmesi gereken, sonu hemen gelen bir kervandır. Bu yüzden her parçanın bir an evvel en mükemmel konuma oturmasından ziyade bu oyun süresince her anımızı değerlendirmemizi ve son parçaları yerleştirirken pişmanlıklarla dolu ama mükemmel bir yapboz yerine mutlulukla anımsayabileceğimiz kendi içinde eksiklikleriyle tamamlanmış yapbozu görebilmeliyiz."
+]
+}
+];
+
+const PROJECTS=[
+ {w:7,bg:"#10302f",ink:"#f9edc4",art:"mesh",name:["Zero Trust dosya paylaşımı","Zero Trust file sharing"],when:["TEI JetKod Hackathon üçüncüsü, Aralık 2025","3rd place, TEI JetKod Hackathon, December 2025"],
+  text:["Dört kişilik takımımızla, merkezi sunucuya güvenmeyen eşler arası bir kurumsal dosya paylaşım sistemi geliştirdik. Dosyalar en az üç parçaya bölünüyor, her parça ayrı şifrelenip farklı eşlerde saklanıyor. Hiçbir eş dosyanın tamamını ya da içeriğini görmüyor. Anahtar değişimi ML-KEM ile, şifreleme AES-256-GCM ile yapılıyor ve her bağlantı JWT ile ayrıca doğrulanıyor.","With our four-person team we built a peer-to-peer enterprise file sharing system that does not trust a central server. Files are split into at least three chunks, each chunk is encrypted separately and stored on different peers, so no peer ever holds a whole file or sees its contents. Keys are exchanged with ML-KEM, data is encrypted with AES-256-GCM, and every connection is verified separately with JWT."],
+  more:[["Çift faktörlü kimlik doğrulama","Two-factor authentication"],["Şifreli denetim günlükleri","Encrypted audit logs"],["Kurum içi şifreli mesajlaşma","Encrypted internal messaging"],["Python’dan kullanılabilen Rust ara katmanı (PyO3, Maturin)","A Rust middleware usable from Python (PyO3, Maturin)"]],
+  tags:[["Rust","Rust"],["Tokio","Tokio"],["ML-KEM","ML-KEM"],["AES-256-GCM","AES-256-GCM"],["SQLite","SQLite"]]},
+ {w:5,bg:"#f4c430",ink:"#10302f",art:"campus",name:["Bilkent Navigator","Bilkent Navigator"],when:["Ekim 2024 – Şubat 2025","October 2024 – February 2025"],
+  text:["Kampüs turu başvurularını, rehber planlamasını, öğrenci–danışman iletişimini ve etkinlikleri tek yerde toplayan web uygulaması. Onaylar ve e‑posta bildirimleri otomatik; öğrenci ve danışman gibi her rolün kendi arayüzü var.","A web application that brings campus tour bookings, guide scheduling, student–counselor communication and events together. Approvals and email notifications are automated, and each role, such as student, counselor or advisor, has its own interface."],tags:[["React","React"],["Node.js","Node.js"],["MongoDB","MongoDB"]]},
+ {w:4,bg:"#bb3f1a",ink:"#fff",art:"cams",name:["Canlı kamera izleme sistemi","Live camera monitoring"],when:["AutoDidactic Technologies, Ağustos – Eylül 2024","AutoDidactic Technologies, August – September 2024"],
+  text:["Birden çok IP kamerayı canlı izleyen ve kaydeden sistem. Kamera kaydı ve ayarları için yönetim paneli, rol tabanlı erişim ve kimlik doğrulamalı video akışı geliştirdim.","A system that monitors and records multiple IP cameras live. I built the management panel for registering and configuring cameras, role-based access control and authenticated video streams."],tags:[["RBAC","RBAC"],["Canlı yayın","Real-time streaming"],["SQLite","SQLite"]]},
+ {w:4,bg:"#9fd0cc",ink:"#10302f",art:"pano",name:["Zorlu havada 360° görüntü","360° imaging in harsh weather"],when:["Ms Spektral, Haziran – Temmuz 2025","Ms Spektral, June – July 2025"],
+  text:["Zorlu hava koşullarında net görüntü almayı amaçlayan proje. Alt sistemler arası veri akışı için C++ log sunucusunu, 360° kamera dönüşünün kontrol betiğini ve panoramik görüntüleme arayüzünü yazdım.","A project aimed at getting clear images in difficult weather. I wrote the C++ log server that improved data flow between subsystems, the script controlling 360° camera rotation and the panoramic viewer."],tags:[["C++","C++"],["JavaScript","JavaScript"],["HTML","HTML"]]},
+ {w:4,bg:"#f0dfae",ink:"#10302f",art:"chat",name:["Bilconnect","Bilconnect"],when:["Şubat – Temmuz 2023","February – July 2023"],
+  text:["Bilkent kampüsünde yeni insanlarla tanışmak için Android uygulaması. Ekip projesiydi, ön yüzünü ben tamamladım.","An Android app for meeting new people on the Bilkent campus. It was a team project and I completed the front end."],tags:[["Java","Java"],["Android Studio","Android Studio"],["GitHub","GitHub"]]},
+ {w:12,bg:"#2b6238",ink:"#fff",art:"uart",name:["Basys3 üzerinde UART","UART on Basys3"],when:["Ağustos – Eylül 2024","August – September 2024"],
+  text:["UART protokolünü SystemVerilog ile Basys3 FPGA kartında gerçekledim. Birden çok kart birbiriyle 115200 baud hızında haberleşiyor.","I implemented the UART protocol in SystemVerilog on the Basys3 FPGA board, letting multiple boards talk to each other at 115200 baud."],tags:[["SystemVerilog","SystemVerilog"],["FPGA","FPGA"]]}
+];
+
+// CV: PDF dosyasının adı, örneğin "cv.pdf". Boşsa CV düğmeleri görünmez.
+const CV="Muhammed-Enes-Sahin-CV.pdf";
+
+// from/to: [yıl, ay]. to yoksa "devam ediyor" demektir ve çubuk kendiliğinden uzar.
+const JOBS=[
+ {org:"TÜBİTAK BİLGEM",role:["Aday araştırmacı","Candidate researcher"],from:[2026,8],pts:[
+  ["Java, Spring Framework ve Spring Boot ile kurumsal ölçekte web uygulamaları geliştiriyorum.","I develop enterprise-level web applications with Java, Spring Framework and Spring Boot."],
+  ["Full stack geliştirici olarak hem ön yüzde hem arka yüzde çalışıyorum.","I work on both the front end and the back end as a full stack developer."],
+  ["İş mantığı, veritabanı entegrasyonu, hata ayıklama, test ve bakım süreçlerinde yer alıyorum.","I take part in business logic, database integration, debugging, testing and maintenance."]]},
+ {org:"TEI",role:["Aday mühendis","Candidate engineer"],from:[2026,3],to:[2026,8],pts:[
+  ["Şirket içi sistemlerde kullanılan yapay zekâ modellerini geliştirdim, iyileştirdim ve iş süreçlerine entegre ettim.","I developed and improved AI models used in internal company systems and integrated them into business processes."],
+  ["Python, OpenCV ve PaddleOCR ile çalıştım.","I worked with Python, OpenCV and PaddleOCR."]]},
+ {org:"Ms Spektral",role:["Stajyer","Intern"],from:[2025,6],to:[2025,7],pts:[
+  ["C++ log sunucusu, 360° kamera kontrolü ve panoramik görüntüleme arayüzü geliştirdim.","I built a C++ log server, 360° camera control and a panoramic image viewer."]]},
+ {org:"AutoDidactic Technologies",role:["Stajyer","Intern"],from:[2024,8],to:[2024,9],pts:[
+  ["IP kameralar için canlı izleme, kayıt ve yönetim sistemi tasarlayıp geliştirdim.","I designed and developed a live monitoring, recording and management system for IP cameras."]]}
+];
+
+const SKILLS=[
+ [["Arka yüz","Back end"],[["Java, Spring Boot","TÜBİTAK BİLGEM"],["Rust, Tokio","JetKod Hackathon"],["Node.js","Bilkent Navigator"],["C++","Ms Spektral"],["MongoDB, SQLite","Navigator, AutoDidactic"]]],
+ [["Ön yüz ve mobil","Front end and mobile"],[["React","Bilkent Navigator"],["JavaScript, HTML","Ms Spektral"],[["Java, Android","Java, Android"],"Bilconnect"],[["Yönetim panelleri","Admin panels"],"AutoDidactic"]]],
+ [["Yapay zekâ","Artificial intelligence"],[["Python, OpenCV, PaddleOCR","TEI"],[["Model geliştirme ve iyileştirme","Model development and improvement"],"TEI"],[["Modelleri iş süreçlerine entegre etme","Integrating models into business processes"],"TEI"]]],
+ [["Mühendislik pratikleri","Engineering practice"],[[["Test ve hata ayıklama","Testing and debugging"],"BİLGEM, Navigator"],[["Rol tabanlı erişim, kimlik doğrulama","Role-based access, authentication"],"AutoDidactic"],[["Zero Trust, ML-KEM, AES-256-GCM","Zero Trust, ML-KEM, AES-256-GCM"],"JetKod Hackathon"],["Git, GitHub","Bilconnect"],["SystemVerilog, FPGA","Basys3 UART"]]]
+];
+
+// Uçuş durakları: önce üniversite, sonra işler eskiden yeniye. Beşten fazla durak için scene.js içindeki STOPS da uzatılmalı.
+const FLIGHT=[{org:["Bilkent Üniversitesi","Bilkent University"],short:"Bilkent",year:2021,role:["Bilgisayar bilimi, 2021–2026","Computer science, 2021–2026"],pts:[["Yolculuk burada başladı. Bilconnect, Basys3 UART ve Bilkent Navigator bu yılların projeleri.","The journey started here. Bilconnect, Basys3 UART and Bilkent Navigator are projects from these years."]]},...[...JOBS].reverse()];
+
+/* ───────── ÇİZİMLER ───────── */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.querySelector(s),SV=(v,b)=>`<svg viewBox="0 0 ${v}" aria-hidden="true">${b}</svg>`;
+const lock=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-8-3V-9A8 8 0 0 1 8-9V-3" fill="none" stroke="#10302f" stroke-width="4"/><rect x="-13" y="-4" width="26" height="19" rx="3" fill="#10302f"/><circle cy="5" r="3" fill="#f4c430"/></g>`;
+const ART={
+ mesh:()=>{const n=[[60,130],[170,40],[190,215],[310,120],[400,40],[410,215]],e=[[0,1],[0,2],[1,3],[2,3],[3,4],[3,5],[1,4],[2,5],[1,2],[4,5]];
+  return SV("460 260",e.map(([a,b])=>`<path d="M${n[a]}L${n[b]}" stroke="#3f6b66" stroke-width="5"/>`).join('')+`<path d="M60 130L170 40 310 120 410 215" fill="none" stroke="#f4c430" stroke-width="6" stroke-dasharray="18 7" class="a-dash"/>${RM?'<g transform="translate(240 80) rotate(30)">':'<g><animateMotion dur="5s" repeatCount="indefinite" path="M60 130L170 40 310 120 410 215"/>'}<path d="M-15-20H7L16-11V20H-15Z" fill="#fffdf6"/><path d="M7-20V-11H16Z" fill="#b9cdc4"/><path d="M-8-4H8M-8 4H8M-8 12H3" stroke="#10302f" stroke-width="3"/></g>`+n.map(([x,y],i)=>`<circle cx="${x+4}" cy="${y+6}" r="32" fill="#071d1d"/><circle class="a-pulse" style="animation-delay:${i*.4}s" cx="${x}" cy="${y}" r="32" fill="${i%2?'#f4c430':'#9fd0cc'}"/>${lock(x,y-2,.95)}`).join(''))},
+ campus:()=>SV("400 260",`<path d="M0 190L150 110 400 200 250 290Z" fill="#d9a41c"/><path d="M30 190L205 130 370 205" fill="none" stroke="#fff3c4" stroke-width="13" stroke-linejoin="round"/>${[[70,120,74,60],[215,88,86,64],[270,172,64,44]].map(([x,y,w,h])=>`<path d="M${x} ${y}l${w/2}-20 ${w/2} 20v${h}l-${w/2} 20-${w/2}-20Z" fill="#bb3f1a"/><path d="M${x+w/2} ${y+20}l${w/2}-20v${h}l-${w/2} 20Z" fill="#8f2e10"/><path d="M${x} ${y}l${w/2}-20 ${w/2} 20-${w/2} 20Z" fill="#f7e3ae"/><path d="M${x+8} ${y+18}l${w/2-16} 11M${x+8} ${y+34}l${w/2-16} 11" stroke="#fff3c4" stroke-width="5"/>`).join('')}${[[40,214],[172,196],[196,212],[356,160]].map(([x,y])=>`<ellipse cx="${x+8}" cy="${y+12}" rx="16" ry="6" fill="#b5830d"/><circle cx="${x}" cy="${y}" r="14" fill="#2b6238"/><circle cx="${x-4}" cy="${y-5}" r="7" fill="#4f8a3c"/>`).join('')}<g class="a-bob"><path d="M258 72C232 42 232 4 258 4S284 42 258 72Z" fill="#10302f"/><circle cx="258" cy="28" r="10" fill="#f4c430"/></g>${RM?'':'<circle r="7" fill="#e8511f" stroke="#fff3c4" stroke-width="3"><animateMotion dur="7s" repeatCount="indefinite" path="M30 190L205 130 370 205L205 130Z"/></circle>'}`),
+ cams:()=>SV("400 260",`<defs><clipPath id="cp3"><path d="M12 127H192V234H12Z"/></clipPath><clipPath id="cpm"><rect width="392" height="246" rx="8"/></clipPath></defs><rect x="8" y="14" width="392" height="246" rx="8" fill="#7c260c"/><rect width="392" height="246" rx="8" fill="#10302f"/><g><path d="M12 12H192V119H12Z" fill="#9fd0cc"/><path d="M12 119V84L70 60 120 90 192 66V119Z" fill="#2b6238"/><path d="M82 119L104 76H112L150 119Z" fill="#f0dfae"/><path d="M200 12H380V119H200Z" fill="#f4c430"/><path d="M226 119V50H290V119Z" fill="#bb3f1a"/><path d="M290 119V50L330 66V119Z" fill="#8f2e10"/><path d="M238 64h14v14h-14zM264 64h14v14h-14zM238 90h14v14h-14zM264 90h14v14h-14z" fill="#fff3c4"/><path d="M12 127H192V234H12Z" fill="#f0dfae"/><path d="M12 204H192V234H12Z" fill="#b59b5d"/><g clip-path="url(#cp3)"><g class="a-drive"><path d="M48 208V184Q50 178 62 176L80 158H122L142 176 160 182V208Z" fill="#0f6e78"/><path d="M84 163H99V176H71ZM104 163H119L132 176H104Z" fill="#dff1ee"/><circle cx="76" cy="208" r="12" fill="#10302f"/><circle cx="134" cy="208" r="12" fill="#10302f"/></g></g><path d="M200 127H380V234H200Z" fill="#0f6e78"/><path d="M262 234V148H318V234Z" fill="#f9edc4"/><path d="M290 148H318V234H290Z" fill="#d9c68c"/><circle cx="308" cy="192" r="4" fill="#10302f"/></g><g clip-path="url(#cpm)"><rect class="a-scan" width="392" height="22" fill="#fff" opacity=".1"/></g>${[[28,28],[216,28],[28,143],[216,143]].map(([x,y],i)=>`<circle class="a-blink" style="animation-delay:${i*.33}s" cx="${x}" cy="${y}" r="6" fill="#e8511f" stroke="#fff" stroke-width="2"/>`).join('')}`),
+ pano:()=>SV("400 260",`<defs><clipPath id="pc"><path d="M0 34Q200 74 400 34V176Q200 216 0 176Z"/></clipPath></defs><g clip-path="url(#pc)"><path d="M0 0H400V260H0Z" fill="#f7e3ae"/><circle class="a-pulse" cx="292" cy="92" r="24" fill="#e8511f"/><path d="M0 150L80 80 140 130 220 66 300 140 350 104 400 140V260H0Z" fill="#0f6e78"/><path d="M220 66L300 140 270 150 232 104Z" fill="#0b565f"/><path d="M80 80L140 130 110 140 88 108Z" fill="#0b565f"/><path d="M0 170Q120 136 220 168T400 158V260H0Z" fill="#2b6238"/><g class="a-fog"><path d="M-160 0H186L164 260H-160Z" fill="#dcebe8" opacity=".86"/><path d="M0 92H110M30 118H150M0 146H96" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g></g><path class="a-fog" d="M186 60L170 204" stroke="#10302f" stroke-width="4"/><ellipse cx="200" cy="236" rx="74" ry="13" fill="none" stroke="#10302f" stroke-width="4" stroke-dasharray="10 7" class="a-turn"/><path d="M180 214H220V244H180Z" fill="#10302f"/><circle cx="200" cy="228" r="9" fill="#f4c430"/><circle cx="200" cy="228" r="4" fill="#10302f"/>`),
+ chat:()=>SV("460 260",`<g transform="rotate(-7 160 140)"><rect x="98" y="12" width="134" height="250" rx="18" fill="#c9b26f"/><rect x="88" y="4" width="134" height="250" rx="18" fill="#10302f"/><rect x="97" y="16" width="116" height="226" rx="9" fill="#fffdf6"/><circle cx="155" cy="74" r="32" fill="#9fd0cc"/><circle cx="155" cy="68" r="12" fill="#bb3f1a"/><path d="M133 97Q155 72 177 97 155 113 133 97Z" fill="#bb3f1a"/><path d="M122 126H188M134 142H176" stroke="#10302f" stroke-width="7" stroke-linecap="round"/><rect class="a-pulse" x="112" y="190" width="86" height="32" rx="6" fill="#f4c430"/><path d="M144 206H166M155 195V217" stroke="#10302f" stroke-width="5"/></g><g transform="rotate(6 330 140)"><rect x="262" y="22" width="134" height="250" rx="18" fill="#c9b26f"/><rect x="252" y="14" width="134" height="250" rx="18" fill="#10302f"/><rect x="261" y="26" width="116" height="226" rx="9" fill="#fffdf6"/><path class="a-pop" style="animation-delay:0s" d="M272 50H340Q348 50 348 58V80Q348 88 340 88H284L272 98Z" fill="#9fd0cc"/><path class="a-pop" style="animation-delay:.9s" d="M368 108H300Q292 108 292 116V148Q292 156 300 156H356L368 166Z" fill="#bb3f1a"/><path class="a-pop" style="animation-delay:1.8s" d="M272 178H326Q334 178 334 186V202Q334 210 326 210H284L272 220Z" fill="#9fd0cc"/><path class="a-pop" style="animation-delay:0s" d="M286 64H332M286 76H316" stroke="#10302f" stroke-width="4"/><path class="a-pop" style="animation-delay:.9s" d="M304 124H354M304 138H338" stroke="#fff" stroke-width="4"/><path class="a-pop" style="animation-delay:1.8s" d="M286 194H318" stroke="#10302f" stroke-width="4"/></g>`),
+ uart:()=>`<div class="uart"><label for="ch"><input id="ch" maxlength="2" autocomplete="off"><span>${t(["Bir harf yaz, hattaki sinyalini gör","Type a letter to see its signal on the wire"])}</span></label><div class="wave" id="wave"></div><output id="wout" for="ch"></output></div>`
+};
+
+/* ───────── METİNLER VE DİL ───────── */
+let L=0,letter='E';try{L=localStorage.getItem('lang')==='en'?1:0}catch{}
+const t=v=>Array.isArray(v)?v[L]:v;
+const fixed=[...document.querySelectorAll('[data-en]')].map(e=>[e,[e.textContent,e.dataset.en]]);
+const now=new Date(),mi=([y,m])=>(y-2024)*12+m-8,END=mi([now.getFullYear(),now.getMonth()+1])+1;
+const md=([y,m])=>new Date(y,m-1,15).toLocaleDateString(L?'en-GB':'tr-TR',{month:'long',year:'numeric'});
+function wave(){
+  const c=new TextEncoder().encode(letter)[0],bits=[...Array(8)].map((_,i)=>c>>i&1),f=[1,0,...bits,1,1];
+  $('#wave').innerHTML=f.map((b,i)=>`<i style="--d:${i}" class="${b?'h':'l'}${i&&f[i-1]!==b?' e':''}"></i>`).join('')+f.map((b,i)=>`<span style="--d:${i}">${i&&i<11?b:''}</span>`).join('');
+  $('#wout').textContent=t([`0x${c.toString(16).toUpperCase()}: start biti, en düşük bitten başlayan 8 veri biti, stop biti (8N1). 115200 baud’da toplam 86,8 µs sürer.`,`0x${c.toString(16).toUpperCase()}: a start bit, 8 data bits with the lowest first, then a stop bit (8N1). At 115200 baud it takes 86.8 µs in total.`]);
+}
+function render(){
+  document.documentElement.lang=L?'en':'tr';
+  for(const[e,v]of fixed)e.textContent=v[L];
+  $('#lang').textContent=L?'TR':'EN';$('#lang').ariaLabel=L?'Türkçeye geç':'Switch to English';
+  $('#plots').innerHTML=PROJECTS.map((p,i)=>`<section class="plot${p.w>6?' wide':''}" style="--dl:${(i%3)*.09}s;grid-column:span ${p.w};background:${p.bg};color:${p.ink}">${ART[p.art]()}<h3>${t(p.name)}</h3><div class="when">${t(p.when)}</div><p>${t(p.text)}</p>${p.more?`<ul class="more">${p.more.map(x=>`<li>${t(x)}</li>`).join('')}</ul>`:''}<div class="tags">${p.tags.map(x=>`<span>${t(x)}</span>`).join('')}</div></section>`).join('');
+  $('#route').innerHTML=FLIGHT.map(j=>{const a=j.from&&mi(j.from),b=j.to?mi(j.to)+1:END;return`<section class="stop"><div class="card"><h3>${t(j.org)}</h3><div class="role">${t(j.role)}${j.from?`, ${md(j.from)} – ${j.to?md(j.to):`<span class="now">${t(['devam ediyor','present'])}</span>`}</div><div class="span" aria-hidden="true"><i style="left:${a/END*100}%;width:${(b-a)/END*100}%"></i>`:''}</div><ul>${j.pts.map(x=>`<li>${t(x)}</li>`).join('')}</ul></div></section>`}).join('');
+  const sd=d=>new Date(d[0],d[1]-1,15).toLocaleDateString(L?'en-GB':'tr-TR',{month:'short',year:'numeric'});
+  $('#tl').innerHTML=FLIGHT.map((j,i)=>[j,i]).reverse().map(([j,i])=>`<li><div class="d">${j.from?`${sd(j.from)} – ${j.to?sd(j.to):t(['bugün','present'])}`:(t(j.role).match(/\d{4}–\d{4}/)||[j.year])[0]}</div><div><h3>${t(j.org)}</h3><div class="r">${j.from?t(j.role):t(['Bilgisayar Bilimi lisans','BSc in Computer Science'])}</div><ul>${j.pts.map(x=>`<li>${t(x)}</li>`).join('')}</ul></div><a class="fly" href="#route" data-i="${i}">${t(['Haritada gör','See on the map'])}</a></li>`).join('');
+  $('#sk').innerHTML=SKILLS.map(([h,r])=>`<div><h3>${t(h)}</h3><ul>${r.map(([a,b])=>`<li><b>${t(a)}</b><span>${t(b)}</span></li>`).join('')}</ul></div>`).join('');
+  const para=x=>x.startsWith('> ')?`<blockquote>${x.slice(2).split(' / ').join('<br>')}</blockquote>`:`<p>${x}</p>`;
+  $('#posts').innerHTML=POSTS.map(p=>`<article lang="tr"><div><h3>${t(p.title)}</h3><div class="meta">${t(p.meta)}</div></div><div class="body">${para(p.body[0])}<details><summary><span class="o">${t(["Devamını oku","Read the rest"])}</span><span class="c">${t(["Kapat","Close"])}</span></summary>${p.body.slice(1).map(para).join('')}<p class="ref">${t(["Kaynak","Source"])}: ${p.ref}</p></details></div></article>`).join('');
+  const ch=$('#ch');ch.value=letter;ch.onfocus=()=>ch.select();ch.oninput=()=>{const v=[...ch.value].pop();if(v){letter=v;ch.value=v;wave()}};
+  wave();watchPlots();
+}
+/* projeler: görününce belirsin, görünmezken animasyonlar dursun, fareyle çizim hafifçe kaysın */
+const seen=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting||e.target.classList.contains('in')&&e.boundingClientRect.top<0);const s=e.target.querySelector('svg');if(s&&s.pauseAnimations)e.isIntersecting?s.unpauseAnimations():s.pauseAnimations()}),{threshold:.12});
+function watchPlots(){document.querySelectorAll('.plot').forEach(p=>{seen.observe(p);p.onpointermove=e=>{const r=p.getBoundingClientRect();p.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*-16+'px');p.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*-10+'px')}})}
+// SKILLS satırlarında düz metin çiftleri [ad, yer] olduğundan t() yalnızca iç dizilere uygulanır.
+$('#stops').innerHTML=FLIGHT.map((j,i)=>`<a class="wp" href="#route" data-i="${i}">${j.short||j.org.replace('TÜBİTAK ','').replace(' Technologies','')}<small>${j.year||j.from[0]}</small></a>`).join('');
+const toStop=(i,b='smooth')=>{const c=document.querySelectorAll('.stop .card')[i].getBoundingClientRect(),y=c.top+scrollY;scrollTo({top:innerWidth>820?y+c.height/2-innerHeight/2-20:y+c.height+20-innerHeight,behavior:b})};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#route"]');if(a){e.preventDefault();toStop(+(a.dataset.i||0))}});
+if(CV)for(const a of[$('#cv'),$('#cv2')]){a.href=CV;a.hidden=false}
+render();
+{const fl=$('#flight'),hero=$('#top'),nav=$('nav'),mid=()=>{document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');const h=hero.getBoundingClientRect().bottom,f=fl.getBoundingClientRect().bottom;document.documentElement.classList.toggle('mid',h<0&&f>innerHeight*.6)};addEventListener('scroll',mid,{passive:true});addEventListener('resize',mid);mid()}
+$('#lang').onclick=()=>{L=1-L;try{localStorage.setItem('lang',L?'en':'tr')}catch{}render();dispatchEvent(new Event('resize'))};
+$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('menesahin7@gmail.com');b.textContent=t(['Kopyalandı','Copied'])}catch{const r=document.createRange();r.selectNodeContents($('.mail'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent=t(['Adres seçildi','Address selected'])}setTimeout(()=>b.textContent=t(['Adresi kopyala','Copy address']),2200)};
+
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

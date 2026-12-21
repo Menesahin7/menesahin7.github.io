@@ -42,7 +42,7 @@ nav .w{display:flex;align-items:center;gap:28px;height:60px}
 
 /* açılış */
 .hero{position:relative;min-height:calc(100svh - 60px);display:flex;align-items:center;padding:72px 0 56px;overflow:hidden}
-#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0;touch-action:pan-y;cursor:grab}#net:active{cursor:grabbing}.hero .w{position:relative;z-index:1;pointer-events:none}.hero .w a,.hero .w button,.hero .w dl{pointer-events:auto}
 .hero .w{width:100%}
 .kicker{font:400 14px var(--mono);color:var(--acc)}
 h1{font-weight:600;font-size:clamp(44px,7.2vw,92px);line-height:1.02;letter-spacing:-.035em;margin:18px 0 26px}
@@ -89,7 +89,10 @@ h2{font-weight:600;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.025em;line-
 /* projeler */
 .feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;border:1px solid var(--line2);border-radius:6px;background:var(--panel);overflow:hidden;margin-bottom:24px}
 .feat .t{padding:clamp(24px,3.4vw,44px)}
-.feat .viz{position:relative;border-left:1px solid var(--line);min-height:320px;background:radial-gradient(circle at 50% 50%,#5fd4a812,transparent 70%)}
+.feat .viz{position:relative;border-left:1px solid var(--line);min-height:360px;cursor:default;background:radial-gradient(circle at 50% 50%,#5fd4a812,transparent 70%)}
+.feat .viz .st{position:absolute;left:18px;top:16px;z-index:1;font:400 12.5px var(--mono);color:var(--soft);transition:color .3s}.feat .viz .st b{color:var(--acc);font-weight:500;margin-right:6px}
+.grid .proj,.feat .t{transition:transform .25s ease,background .25s;transform-style:preserve-3d;background-image:radial-gradient(400px circle at var(--gx,50%) var(--gy,50%),#5fd4a80d,transparent 60%)}
+.grid .proj:not(.tilt),.feat .t:not(.tilt){background-image:none}
 .feat .viz .cap{position:absolute;left:18px;bottom:14px;font:400 12px var(--mono);color:var(--dim)}
 .feat .viz canvas{position:absolute;inset:0;width:100%;height:100%}
 .badge{display:inline-flex;gap:8px;align-items:center;font:500 12px var(--mono);color:var(--acc);border:1px solid #5fd4a855;border-radius:999px;padding:4px 11px;letter-spacing:.02em}
@@ -245,6 +248,8 @@ footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--acc)}
 </main>
 <footer><div class="w"><span>© 2026 Muhammed Enes Şahin</span><a href="#top" data-en="back to top ↑">başa dön ↑</a></div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="fx.js"></script>
 <script>
 const CV="Muhammed-Enes-Sahin-CV.pdf";
 
@@ -355,13 +360,13 @@ function render(){
   $('#jobs').innerHTML=[...JOBS,EDU].map(j=>`<li class="rv"><div class="d">${j.years||`${md(j.from)} – ${j.to?md(j.to):`<span class="now">${t(['bugün','present'])}</span>`}`}</div><div><h3>${t(j.org)}</h3><div class="r">${t(j.role)}</div><ul>${j.pts.map(x=>`<li>${t(x)}</li>`).join('')}</ul></div></li>`).join('');
   const tags=p=>`<div class="tags">${p.tags.map(x=>`<span>${t(x).toLowerCase()}</span>`).join('')}</div>`;
   const [f,...rest]=PROJECTS;
-  $('#feat').innerHTML=`<article class="feat proj rv"><div class="t"><span class="badge">◆ ${t(['TEI JetKod Hackathon · 3.','TEI JetKod Hackathon · 3rd'])}</span><h3>${t(f.name)}</h3><div class="when">${t(f.when)}</div><p>${t(f.text)}</p><ul class="more">${f.more.map(x=>`<li>${t(x)}</li>`).join('')}</ul>${tags(f)}</div><div class="viz"><canvas id="mesh" aria-hidden="true"></canvas><div class="cap">p2p · ${t(['şifreli parçalar','encrypted chunks'])} · ml-kem</div></div></article>`;
+  $('#feat').innerHTML=`<article class="feat proj rv"><div class="t"><span class="badge">◆ ${t(['TEI JetKod Hackathon · 3.','TEI JetKod Hackathon · 3rd'])}</span><h3>${t(f.name)}</h3><div class="when">${t(f.when)}</div><p>${t(f.text)}</p><ul class="more">${f.more.map(x=>`<li>${t(x)}</li>`).join('')}</ul>${tags(f)}</div><div class="viz"><div class="st mono" aria-hidden="true"></div><div class="cap">p2p · ${t(['şifreli parçalar','encrypted chunks'])} · ml-kem</div></div></article>`;
   $('#grid').innerHTML=rest.map((p,i)=>`<article class="proj rv${rest.length%2&&i===rest.length-1?' wide':''}"><div class="i">${String(i+2).padStart(2,'0')}</div><h3>${t(p.name)}</h3><div class="when">${t(p.when)}</div><p>${t(p.text)}</p>${tags(p)}</article>`).join('');
   $('#sk').innerHTML=SKILLS.map(([h,r])=>`<div class="rv"><h3>${t(h)}</h3><ul>${r.map(([a,b])=>`<li><b>${t(a)}</b><span>${t(b)}</span></li>`).join('')}</ul></div>`).join('');
   const para=x=>x.startsWith('> ')?`<blockquote>${x.slice(2).split(' / ').join('<br>')}</blockquote>`:`<p>${x}</p>`;
   $('#posts').innerHTML=POSTS.map(p=>`<article class="rv" lang="tr"><div class="meta">${t(p.meta).replace('Deneme · ','').replace('Essay in Turkish · ','')}</div><div class="txt"><h3>${t(p.title)}</h3>${para(p.body[0])}<details><summary><span class="o">${t(['devamını oku ↓','read the rest ↓'])}</span><span class="c">${t(['kapat ↑','close ↑'])}</span></summary>${p.body.slice(1).map(para).join('')}<p class="ref">${t(['kaynak','source'])}: ${p.ref}</p></details></div></article>`).join('');
   document.querySelectorAll('.rv:not(.seen)').forEach(e=>{e.classList.add('seen');io.observe(e)});
-  mesh.attach($('#mesh'));
+  mountViz();
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 
@@ -386,10 +391,17 @@ function Net(opts){
   const vo=new IntersectionObserver(es=>{vis=es[0].isIntersecting});
   return{attach(c){if(!c)return;if(cv)vo.unobserve(cv);cv=c;cx=c.getContext('2d');size();vo.observe(c);if(RM){draw(0)}else if(!raf)raf=requestAnimationFrame(loop)},size}
 }
-const hero=Net({count:70,link:140,alpha:.85,packets:7,cx:.72});
-const mesh=Net({count:30,link:115,alpha:1,packets:8,cx:.5,fixed:true});
-hero.attach($('#net'));
-addEventListener('resize',()=>{hero.size();mesh.size()});
+/* 3D varsa açılışta ağ küresi ve Zero Trust kartında parçalanma; yoksa 2D ağ. */
+const GL=window.FX&&FX.ok();
+const PHASES=[['dosya','file'],['3 parçaya böl','split into 3 chunks'],['AES-256-GCM ile şifrele','encrypt with AES-256-GCM'],['eşlere dağıt','distribute to peers'],['hiçbir eş dosyanın tamamını görmez','no peer sees the whole file'],['yetkili eş parçaları toplar','authorised peer collects chunks'],['çöz ve birleştir','decrypt and reassemble']];
+let phase=0;const showPhase=i=>{phase=i;const st=$('.feat .st');if(st)st.innerHTML=`<b>${String(i+1).padStart(2,'0')}</b> ${t(PHASES[i])}`};
+const vizCanvas=document.createElement('canvas');vizCanvas.setAttribute('aria-hidden','true');
+let hero,mesh,zt;
+if(GL){FX.globe($('#net'))}else{hero=Net({count:70,link:140,alpha:.85,packets:7,cx:.72});hero.attach($('#net'))}
+function mountViz(){const v=$('.feat .viz');if(!v)return;v.prepend(vizCanvas);if(GL){if(!zt)zt=FX.chunks(vizCanvas,showPhase);showPhase(phase)}else{mesh=mesh||Net({count:30,link:115,alpha:1,packets:8,cx:.5,fixed:true});mesh.attach(vizCanvas)}}
+addEventListener('resize',()=>{hero&&hero.size();mesh&&mesh.size()});
+/* kartlar imlece doğru hafifçe eğilir, üstünde bir ışık gezer */
+if(!RM&&matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.grid .proj,.feat .t');document.querySelectorAll('.tilt').forEach(x=>{if(x!==c){x.classList.remove('tilt');x.style.transform=''}});if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.classList.add('tilt');c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%');c.style.transform=`perspective(1000px) rotateX(${(.5-y)*4}deg) rotateY(${(x-.5)*5}deg) translateZ(0)`});
 
 if(CV)for(const a of[$('#cv'),$('#cv2')]){a.href=CV;a.hidden=false}
 render();

@@ -42,51 +42,74 @@ function dots(pos,col,size,fadeBack){
 }
 
 /* ───────── Açılış: eşler arası ağ küresi ───────── */
-function globe(canvas){
+function globe(canvas,data){
   return stage(canvas,S=>{
     const{scene,cam}=S;cam.position.set(0,0,13);
     const G=new THREE.Group();scene.add(G);
-    const R=2,N=260,P=[],pos=[],col=[],size=[],hub=[];
+    const R=2,N=260,P=[],pos=[],col=[],size=[];
     for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.399963;const v=new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r).multiplyScalar(R);
-      v.x+=(Math.random()-.5)*.08;v.y+=(Math.random()-.5)*.08;v.z+=(Math.random()-.5)*.08;P.push(v);pos.push(v.x,v.y,v.z);
-      const h=Math.random()<.1;if(h)hub.push(i);const c=h?ACC:SOFT;col.push(c.r,c.g,c.b);size.push(h?4.2:2.2)}
+      v.x+=(Math.random()-.5)*.08;v.y+=(Math.random()-.5)*.08;v.z+=(Math.random()-.5)*.08;P.push(v)}
+    // projeler küreye eşit aralıkla yerleşir; teknolojiler, kullanıldıkları projelerin arasına düşer
+    const projs=(data&&data.projects)||[],used=new Set(),hubP=[],techs=[],tIdx={};
+    const near=v=>{let b=-1,bd=1e9;P.forEach((p,j)=>{if(used.has(j))return;const d=p.distanceToSquared(v);if(d<bd){bd=d;b=j}});used.add(b);return b};
+    projs.forEach((p,k)=>{const j=Math.floor((k+.5)*N/projs.length);used.add(j);hubP.push(j)});
+    projs.forEach((p,k)=>p.techs.forEach(n=>{const key=n.toLowerCase();if(!(key in tIdx)){tIdx[key]=techs.length;techs.push({name:n,of:[]})}techs[tIdx[key]].of.push(k)}));
+    techs.forEach(tc=>{const c=new THREE.Vector3();tc.of.forEach(k=>c.add(P[hubP[k]]));c.normalize().add(new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).multiplyScalar(tc.of.length>1?.25:.9)).normalize().multiplyScalar(R);tc.j=near(c)});
+    const isHub=new Set(hubP),isTech=new Set(techs.map(t=>t.j));
+    P.forEach((v,i)=>{pos.push(v.x,v.y,v.z);const c=isHub.has(i)?ACC:isTech.has(i)?INK:SOFT;col.push(c.r,c.g,c.b);size.push(isHub.has(i)?7:isTech.has(i)?3.4:2.2)});
     G.add(dots(pos,col,size,true));
     // her düğümü en yakın komşularına bağla
     const ep=[];for(let i=0;i<N;i++){const d=P.map((p,j)=>[p.distanceToSquared(P[i]),j]).sort((a,b)=>a[0]-b[0]);for(let k=1;k<=2;k++){const j=d[k][1];if(j>i)ep.push(P[i].x,P[i].y,P[i].z,P[j].x,P[j].y,P[j].z)}}
     const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.Float32BufferAttribute(ep,3));
-    G.add(new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:ACC,transparent:true,opacity:.13,depthWrite:false})));
+    G.add(new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:ACC,transparent:true,opacity:.11,depthWrite:false})));
     // iç çekirdek: sönük tel kafes
     const core=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(R*.55,1)),new THREE.LineBasicMaterial({color:ACC,transparent:true,opacity:.07}));G.add(core);
     // yörünge halkaları ve üzerlerinde dolaşan uydular
     const rings=[];for(const[rad,tx,tz,sp]of[[2.75,1.15,.3,.35],[3.15,1.4,-.5,-.22]]){const pts=[];for(let i=0;i<=160;i++){const a=i/160*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*rad,0,Math.sin(a)*rad))}
-      const ring=new THREE.Group();ring.rotation.set(tx,0,tz);ring.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:.09})));
+      const ring=new THREE.Group();ring.rotation.set(tx,0,tz);ring.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:.08})));
       const sat=dots([rad,0,0],[ACC.r,ACC.g,ACC.b],[6],false);ring.add(sat);scene.add(ring);rings.push({ring,sat,rad,sp,a:Math.random()*6})}
     // hafif ışıma
     const cv=document.createElement('canvas');cv.width=cv.height=128;const cx=cv.getContext('2d'),gr=cx.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(95,212,168,.10)');gr.addColorStop(1,'rgba(95,212,168,0)');cx.fillStyle=gr;cx.fillRect(0,0,128,128);
     const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));glow.scale.setScalar(R*3.2);scene.add(glow);
-    // düğümler arasında yay çizerek giden şifreli paketler
-    const ARCS=[],M=56;
+    // projeden teknolojiye yay çizen paketler
+    const PAIRS=[];projs.forEach((p,k)=>p.techs.forEach(n=>PAIRS.push([k,tIdx[n.toLowerCase()]])));
+    let focus=-1;const ARCS=[],M=56,tGlow=techs.map(()=>0);
     const arcMat=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uH:{value:0},uC:{value:ACC}},
       vertexShader:`attribute float t;varying float vT;void main(){vT=t;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
       fragmentShader:`uniform float uH;uniform vec3 uC;varying float vT;void main(){float a=smoothstep(uH-.45,uH,vT)*step(vT,uH)*(1.-smoothstep(1.15,1.55,uH));gl_FragColor=vec4(uC,a*.9);}`});
-    function newArc(o){const a=P[hub[Math.random()*hub.length|0]],b=P[hub[Math.random()*hub.length|0]];if(a===b||a.angleTo(b)<.5)return newArc(o);
-      const pts=[],ts=[],ang=a.angleTo(b),h=.25+ang*.22;for(let i=0;i<M;i++){const t=i/(M-1),v=a.clone().normalize().lerp(b.clone().normalize(),t).normalize().multiplyScalar(R*(1+h*Math.sin(Math.PI*t)));pts.push(v.x,v.y,v.z);ts.push(t)}
-      o.geo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));o.geo.setAttribute('t',new THREE.Float32BufferAttribute(ts,1));o.geo.computeBoundingSphere();o.pts=pts;o.p=0;o.sp=.35+Math.random()*.3;o.wait=Math.random()*1.5}
+    function newArc(o,wait){if(!PAIRS.length)return;const pool=focus>=0?PAIRS.filter(q=>q[0]===focus):PAIRS,q=pool[Math.random()*pool.length|0],a=P[hubP[q[0]]],b=P[techs[q[1]].j];
+      const pts=[],ts=[],ang=a.angleTo(b),h=.18+ang*.22;for(let i=0;i<M;i++){const t=i/(M-1),v=a.clone().normalize().lerp(b.clone().normalize(),t).normalize().multiplyScalar(R*(1+h*Math.sin(Math.PI*t)));pts.push(v.x,v.y,v.z);ts.push(t)}
+      o.geo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));o.geo.setAttribute('t',new THREE.Float32BufferAttribute(ts,1));o.geo.computeBoundingSphere();o.pts=pts;o.p=0;o.sp=.45+Math.random()*.3;o.wait=wait!=null?wait:Math.random()*1.5;o.tech=q[1];o.hit=false}
     for(let i=0;i<7;i++){const geo=new THREE.BufferGeometry(),mat=arcMat(),line=new THREE.Line(geo,mat),head=dots([0,0,0],[1,1,1],[5],false);G.add(line,head);const o={geo,mat,head};newArc(o);o.p=Math.random();ARCS.push(o)}
+    // etiketler: projeler tıklanabilir, teknolojiler paket vardığında belirir
+    const host=canvas.parentElement,box=document.createElement('div');box.className='g-l';box.setAttribute('aria-hidden','true');host.appendChild(box);
+    const pL=projs.map((p,k)=>{const a=document.createElement('a');a.href=p.href;a.tabIndex=-1;a.textContent=p.name;
+      a.addEventListener('pointerenter',()=>{focus=k;ARCS.forEach((o,i)=>newArc(o,i*.12));RM&&S.at&&S.at(4.2)});
+      a.addEventListener('pointerleave',()=>{if(focus===k){focus=-1;RM&&S.at&&S.at(4.2)}});box.appendChild(a);return a});
+    const tL=techs.map(tc=>{const s=document.createElement('span');s.textContent=tc.name.toLowerCase();box.appendChild(s);return s});
+    S.setNames=names=>names.forEach((n,k)=>{if(pL[k]){pL[k].textContent=n;pL[k]._w=null}});
+    const wp=new THREE.Vector3(),gc=new THREE.Vector3();
+    function place(el,j,op){wp.copy(P[j]).applyMatrix4(G.matrixWorld);const f=wp.clone().sub(gc).normalize().z,o=op*cl((f+.05)/.45);
+      wp.project(cam);const x=(wp.x+1)/2*S.w,y=(1-wp.y)/2*S.h;if(el._w==null)el._w=el.offsetWidth;const flip=x+el._w+24>S.w;el.classList.toggle('l',flip);el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)${flip?' translateX(-100%)':''}`;el.style.opacity=o.toFixed(3);el.style.visibility=o<.03?'hidden':'visible';el.style.zIndex=f>0?2:1}
     // sürükleyerek çevir, fareyle hafifçe eğ
-    let vy=0,drag=null,tx=0,ty=0,rx=0;const host=canvas.parentElement;
+    let vy=0,drag=null,tx=0,ty=0,rx=0,nar=false;
     host.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();tx=((e.clientY-r.top)/r.height-.5)*.35;ty=((e.clientX-r.left)/r.width-.5)*.5;if(drag){vy=(e.clientX-drag)*.004;drag=e.clientX}});
     canvas.addEventListener('pointerdown',e=>{drag=e.clientX;canvas.setPointerCapture(e.pointerId)});
     canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
-    S.onSize=()=>{const nar=S.w<760,hw=Math.tan(cam.fov*Math.PI/360)*cam.position.z*cam.aspect;G.position.set(nar?hw*.55:hw*.5,nar?2.2:-.1,0);G.scale.setScalar(nar?.8:1);glow.position.copy(G.position);for(const k of rings)k.ring.position.copy(G.position),k.ring.scale.setScalar(nar?.82:1);canvas.style.opacity=nar?.55:1};
+    S.onSize=()=>{nar=S.w<760;const hw=Math.tan(cam.fov*Math.PI/360)*cam.position.z*cam.aspect;G.position.set(nar?hw*.55:hw*.5,nar?2.2:-.1,0);G.scale.setScalar(nar?.8:1);glow.position.copy(G.position);for(const k of rings)k.ring.position.copy(G.position),k.ring.scale.setScalar(nar?.82:1);canvas.style.opacity=nar?.55:1;box.hidden=nar};
     return(dt,t)=>{
-      const sc=Math.min(1,scrollY/innerHeight);
-      G.rotation.y+=dt*(.09+sc*.5)+vy;vy*=.93;rx+=(tx-rx)*.05;G.rotation.x=rx+.18;G.rotation.z=ty*.15;
+      const sc=Math.min(1,scrollY/innerHeight),slow=focus>=0?.35:1;
+      G.rotation.y+=(dt*(.09+sc*.5)+vy)*slow;vy*=.93;rx+=(tx-rx)*.05;G.rotation.x=rx+.18;G.rotation.z=ty*.15;
       core.rotation.y-=dt*.12;core.rotation.x+=dt*.05;
       for(const k of rings){k.a+=dt*k.sp;const p=k.sat.geometry.attributes.position;p.setXYZ(0,Math.cos(k.a)*k.rad,0,Math.sin(k.a)*k.rad);p.needsUpdate=true;k.ring.rotation.y+=dt*.04}
       for(const o of ARCS){if(o.wait>0){o.wait-=dt;o.mat.uniforms.uH.value=0;o.head.visible=false;continue}o.p+=dt*o.sp;const h=o.p*1.15;o.mat.uniforms.uH.value=h;
+        if(h>=1&&!o.hit){o.hit=true;tGlow[o.tech]=1}
         const i=Math.min(M-1,Math.floor(Math.min(1,h)*(M-1)));o.head.visible=h<1.02;const hp=o.head.geometry.attributes.position;hp.setXYZ(0,o.pts[i*3],o.pts[i*3+1],o.pts[i*3+2]);hp.needsUpdate=true;if(h>1.6)newArc(o)}
       if(RM)for(const o of ARCS){o.mat.uniforms.uH.value=1;o.head.visible=false}
+      if(nar||!S.w)return;
+      G.updateMatrixWorld();gc.setFromMatrixPosition(G.matrixWorld);
+      pL.forEach((el,k)=>{el.classList.toggle('on',focus===k);place(el,hubP[k],focus<0||focus===k?1:.35)});
+      techs.forEach((tc,i)=>{tGlow[i]=Math.max(0,tGlow[i]-dt*.45);const mine=focus>=0&&tc.of.includes(focus);place(tL[i],tc.j,Math.max(RM&&focus<0?.55:0,mine?.95:tGlow[i]*(focus>=0?.3:.85)))});
     };
   });
 }
